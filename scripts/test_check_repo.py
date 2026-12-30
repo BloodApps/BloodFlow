@@ -165,7 +165,7 @@ class CheckRepoTest(unittest.TestCase):
                 self.assertIn("page.md:2: link target does not exist: no.md", result.stderr)
 
     def test_json_nested_too_deeply(self):
-        self.write("other/config.json", "[" * 100000 + "]" * 100000)
+        self.write("other/config.json", "[" * 1_000_000 + "]" * 1_000_000)
         self.write("page.md", "[b](no.md)\n")
         self.assert_fails(
             "page.md:1: link target does not exist: no.md",
