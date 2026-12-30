@@ -20,7 +20,7 @@ Install or update the instructions from https://github.com/BloodApps/BloodFlow (
 
 - [instructions/INDEX.md](instructions/INDEX.md): all instructions, when each one applies and whether it is on by default
 - `instructions/<name>/`: one instruction, with its text in `INSTRUCTIONS.md` and its settings in `config.json`
-- `agents/`: subagents for Claude Code, such as `blood-documenter`, which documents Blood code, and `blood-ui-expert`, which designs and reviews interfaces and animations
+- `agents/`: subagents for Claude Code, such as `blood-documenter`, which documents Blood code, and `blood-ui-expert`, which designs and reviews interfaces and animations, and `blood-3d-expert` for 3D work
 - [instructions/CLAUDE.template.md](instructions/CLAUDE.template.md): the `CLAUDE.md` that loads the index
 
 ## Contributing

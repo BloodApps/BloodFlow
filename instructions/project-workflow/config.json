@@ -52,6 +52,10 @@
         "model": "sonnet",
         "effort": "medium"
       },
+      "expert3d": {
+        "model": "sonnet",
+        "effort": "high"
+      },
       "reviewer": {
         "model": "opus",
         "effort": "high"
