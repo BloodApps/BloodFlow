@@ -147,12 +147,25 @@ Every issue is understandable without the previous chat.
 
 ## 4. Completion
 
-- Tick off the fulfilled criteria and comment on the issue: result, verification, open points, models and effort levels actually used.
+- Tick off the fulfilled criteria and close the work with the handoff comment below on the issue. Write it so that someone who has not seen the thread can carry on. A thread that stops before it is finished writes it too.
 - With GitHub: open a pull request with `Closes #<no.>` and merge it without asking me, as a squash merge and only when CI is green. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it. If `autoMerge` is false, merge only after I approve.
 - If users notice the change, the pull request adds a line to the changelog, if the project has one.
 - Close the subtasks before the main issue. Then set each issue that waited only for this one from Backlog to Todo.
 - Without GitHub: update the entry in `TASKS.md`.
 - If a criterion is not met, the task stays open.
+
+### Handoff comment
+
+```markdown
+## Handoff
+- **Result:** what is done, and what is not
+- **Checked:** how, with the outcome, at commit `<short hash>`
+- **Open:** open points and decisions that are needed, or "none"
+- **Next:** what comes next and what it needs to know, or "nothing"
+- **Models used:** roles with model and effort
+```
+
+A check counts only for the commit it ran on. After a later change, check again and update the comment.
 
 ## Precedence
 

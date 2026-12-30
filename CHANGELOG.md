@@ -6,6 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Every task ends with a handoff comment in a fixed form that names the checked commit and the next step.
 - Issues whose boundaries overlap run one after the other, and a work thread stays inside its boundaries.
 - Issues follow Epic, Story and Subtask, and use GitHub's own types, fields, status and relationships instead of labels and text sections. project-manager describes how, project-workflow files each subtask as a sub-issue.
 
