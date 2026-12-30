@@ -9,6 +9,15 @@ Instructions for Claude Code. They work in every project; what only holds for Bl
 
 Only the index is in context. An instruction's text is read when it is active and matches the task.
 
+## Skills
+
+The subagent `blood-ui-expert` uses skills that are not part of this repository:
+
+- `ui-animation` from [mblode/agent-skills](https://github.com/mblode/agent-skills): `npx skills add https://github.com/mblode/agent-skills --skill ui-animation -g -a claude-code` installs it for all projects. Without `-g` it goes into the current project.
+- `frontend-design`: a plugin for Claude Code, installed with `/plugin install frontend-design@claude-plugins-official`.
+
+A skill is text that Claude follows, so read a new or updated one before you use it.
+
 ## Install by prompt
 
 Paste the matching prompt into a new Claude Code chat.
@@ -18,6 +27,7 @@ For all projects on this machine:
 ```text
 Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) for all my projects.
 Clone the repository into a temporary folder and copy instructions/ to ~/.claude/instructions/ and the files in agents/ to ~/.claude/agents/.
+Install the skills listed under "Skills" in instructions/README.md, and show me each before you install it.
 If ~/.claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
 Where an existing file differs, show me the difference and ask before replacing it.
 Afterwards check that every @ reference in ~/.claude/CLAUDE.md points to an existing file.
@@ -28,6 +38,7 @@ For the current project only (also for cloud and teams):
 ```text
 Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) in this project.
 Clone the repository into a temporary folder and copy instructions/ to .claude/instructions/ and the files in agents/ to .claude/agents/.
+Install the skills listed under "Skills" in instructions/README.md into this project, and show me each before you install it.
 If .claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
 Where an existing file differs, show me the difference and ask before replacing it.
 Afterwards check that every @ reference in .claude/CLAUDE.md points to an existing file. Commit only after my OK.
