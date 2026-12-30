@@ -7,7 +7,7 @@ labels: [sqlite, database, sql, migrations, performance]
 
 # SQLite
 
-For any task that changes or reviews SQLite schemas, queries or database access code.
+For any task that changes or reviews SQLite schemas, queries or database access code. In Blood, the packages `sql` and `sql.sqlite` give access to SQLite.
 
 ## Rules
 

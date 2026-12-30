@@ -18,6 +18,7 @@ For adding a new instruction next to the existing ones.
 - Write it in English, short, addressed to the thread. Keep it generic unless it is meant for one project.
 - Include no secrets, personal data or private project details.
 - Keep it self-contained. Do not copy third-party text; at most mention an installed skill. Install nothing without the user's confirmation.
+- If a subagent should do the work, add its definition as `agents/<name>.md` in BloodFlow. It names the instruction to read and does not repeat it.
 - Do not restate project-workflow. Refer to other instructions as "the `<name>` instruction, if active" and never require an inactive one.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.
 

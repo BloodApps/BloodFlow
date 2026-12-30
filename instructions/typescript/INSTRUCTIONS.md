@@ -7,7 +7,7 @@ labels: [typescript, node, types, code, review]
 
 # TypeScript
 
-For any task that writes, changes or reviews TypeScript.
+For any task that writes, changes or reviews TypeScript. In BloodApps, TypeScript is only for parts that Blood has not replaced yet; new parts are written in Blood.
 
 ## Rules
 
@@ -18,6 +18,7 @@ For any task that writes, changes or reviews TypeScript.
 - Handle promise rejections and pass `AbortSignal` through cancellable work.
 - Spawn processes with argument arrays, not concatenated shell strings.
 - Check library APIs against the installed version's types.
+- Give every exported item a `/** */` comment.
 - Add no dependency the task does not need. Do not reformat files you are not changing.
 - Use an installed skill for TypeScript if there is one.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.

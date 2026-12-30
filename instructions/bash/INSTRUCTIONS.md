@@ -13,6 +13,7 @@ For writing, changing or reviewing shell scripts.
 
 - Match the shell and style of the existing scripts. The `shell` option decides for new ones.
 - Start with a shebang and a short usage comment. Use `set -eu`; in bash also `set -o pipefail`.
+- Scripts in BloodApps run on Linux, macOS and Git Bash on Windows. Avoid options that only GNU or only BSD tools have.
 - Quote every expansion. No `eval` on input.
 - Exit non-zero on failure and send error messages to stderr.
 - Clean up temporary files with `trap`; create them with `mktemp`.

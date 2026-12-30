@@ -7,7 +7,7 @@ labels: [rust, cargo, code, review, performance]
 
 # Rust
 
-For any task that writes, changes or reviews Rust code.
+For any task that writes, changes or reviews Rust code. In BloodApps, Rust is only for parts that Blood has not replaced yet; new parts are written in Blood.
 
 ## Rules
 
@@ -19,6 +19,7 @@ For any task that writes, changes or reviews Rust code.
 - Prefer the standard library and existing dependencies. Explain every change to `Cargo.toml` or `Cargo.lock`.
 - Respect the edition and minimum Rust version the project declares.
 - Measure before optimizing for performance.
+- Give every public item a `///` comment.
 - Point out breaking changes to public APIs.
 - Use an installed skill for Rust if there is one.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.
