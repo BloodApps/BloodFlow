@@ -25,8 +25,19 @@ from pathlib import Path
 from urllib.parse import unquote
 
 FENCE = re.compile(r"^[ \t]*(?:>[ \t]*)*(`{3,}|~{3,})(.*)$")
-# A code span ends at a backtick run of the same length, within one paragraph.
-CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`)(?:(?!\n[ \t]*\n).)+?(?<!`)\1(?!`)", re.S)
+# A code span ends at a backtick run of the same length, within one block.
+CODE_SPAN = re.compile(r"(?<![`\\])(`+)(?!`).+?(?<!`)\1(?!`)", re.S)
+# Lines that begin a new block: blank, list item, table row, heading or rule.
+# The last two groups cannot continue on the next line either.
+BLOCK_START = re.compile(
+    r"""[ \t]*(?:>[ \t]*)*(?:
+    $
+    | (?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)
+    | (?P<row>\|)
+    | (?P<title>\#{1,6}(?:[ \t]|$) | (?:=+|-{3,})[ \t]*$)
+    )""",
+    re.X,
+)
 # What follows "](" in an inline link or image: a destination, maybe a title.
 INLINE_LINK = re.compile(
     r"""(?<!\\)\]\(\s*
@@ -59,6 +70,31 @@ def find_files(root):
             yield Path(folder, file)
 
 
+def blank_spans(text):
+    """Blank out the code spans of one block, keeping the line breaks."""
+    return CODE_SPAN.sub(lambda span: re.sub(r"[^\n]", " ", span[0]), text)
+
+
+def blank_code_spans(lines):
+    """Blank out code spans, none of which reaches into another block."""
+    blocks = []
+    closed = True  # whether the next line has to begin a block
+    for line in lines:
+        start = BLOCK_START.match(line)
+        if closed or start:
+            blocks.append([])
+        blocks[-1].append(line)
+        closed = bool(start and (start["row"] or start["title"] or not line.strip(" \t>")))
+    result = []
+    for block in blocks:
+        text = "\n".join(block)
+        if text.lstrip(" \t>").startswith("|"):  # a table row: each cell on its own
+            result.append("|".join(map(blank_spans, re.split(r"(?<!\\)\|", text))))
+        else:
+            result.append(blank_spans(text))
+    return "\n".join(result)
+
+
 def without_code(text):
     """Blank out fenced code blocks and code spans, keeping the line numbers."""
     lines = []
@@ -75,7 +111,7 @@ def without_code(text):
                 fence = None
             line = ""
         lines.append(line)
-    return CODE_SPAN.sub(lambda span: re.sub(r"[^\n]", " ", span[0]), "\n".join(lines))
+    return blank_code_spans(lines)
 
 
 def find_links(text):

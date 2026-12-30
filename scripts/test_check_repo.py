@@ -100,6 +100,27 @@ class CheckRepoTest(unittest.TestCase):
         )
         self.assert_passes()
 
+    def test_stray_backtick_does_not_hide_a_link_in_another_block(self):
+        cases = {
+            "blank line": ("a ` b\n\n[x](no.md) ` c\n", 3),
+            "list item": ("- one ` x\n- [a](no.md)\n- two ` y\n", 2),
+            "numbered item": ("1. one ` x\n2. [a](no.md) ` y\n", 2),
+            "heading": ("a ` b\n## [x](no.md) `\n", 2),
+            "after a heading": ("# a `\n[x](no.md) `\n", 2),
+            "table row": ("| a ` | b |\n| [x](no.md) | ` |\n", 2),
+            "table cell": ("| a ` | [x](no.md) ` |\n", 1),
+            "fence": ("a ` b\n```\ncode\n```\n[x](no.md) `\n", 5),
+            "quoted blank line": ("> a `\n>\n> [x](no.md) `\n", 3),
+        }
+        for case, (text, line) in cases.items():
+            with self.subTest(case):
+                self.write("page.md", text)
+                self.assert_fails(f"page.md:{line}: link target does not exist: no.md")
+
+    def test_code_after_a_stray_backtick_in_another_item_is_ignored(self):
+        self.write("page.md", "- use ` once\n- write `[a](no.md)` here\n")
+        self.assert_passes()
+
     def test_broken_link_names_file_and_line(self):
         self.write("docs/page.md", "# Page\n\nSee [this](gone.md#part).\n")
         self.assert_fails("docs/page.md:3: link target does not exist: gone.md#part")
