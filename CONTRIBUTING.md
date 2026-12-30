@@ -18,6 +18,22 @@ The labels are listed in [.github/labels.yml](.github/labels.yml). An issue with
 - Keep the default in the index table and `active` in `config.json` the same.
 - A setting in `config.json` needs an entry under both `defaults` and `options`, and the text has to say what it does.
 
+## Checks
+
+Before you open a pull request, run the check from the repository root. It needs Python 3 and nothing else.
+
+```sh
+python3 scripts/check_repo.py
+```
+
+It reports broken relative links in Markdown files, invalid `config.json` files and differences between [instructions/INDEX.md](instructions/INDEX.md) and the instruction folders. After a change to the script, also run its tests:
+
+```sh
+python3 -m unittest discover -s scripts -v
+```
+
+CI runs both on every pull request and on every push to `main`.
+
 ## Commits
 
 Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Use the name of the instruction as the scope, for example `feat(git): ask before deleting a branch`.
