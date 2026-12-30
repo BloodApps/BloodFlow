@@ -16,7 +16,7 @@ For all projects on this machine:
 
 ```text
 Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) for all my projects.
-Clone the repository into a temporary folder and copy instructions/ to ~/.claude/instructions/.
+Clone the repository into a temporary folder and copy instructions/ to ~/.claude/instructions/ and the files in agents/ to ~/.claude/agents/.
 If ~/.claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
 Where an existing file differs, show me the difference and ask before replacing it.
 Afterwards check that every @ reference in ~/.claude/CLAUDE.md points to an existing file.
@@ -26,7 +26,7 @@ For the current project only (also for cloud and teams):
 
 ```text
 Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) in this project.
-Clone the repository into a temporary folder and copy instructions/ to .claude/instructions/.
+Clone the repository into a temporary folder and copy instructions/ to .claude/instructions/ and the files in agents/ to .claude/agents/.
 If .claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
 Where an existing file differs, show me the difference and ask before replacing it.
 Afterwards check that every @ reference in .claude/CLAUDE.md points to an existing file. Commit only after my OK.
@@ -37,16 +37,18 @@ Afterwards check that every @ reference in .claude/CLAUDE.md points to an existi
 Fresh installs only: existing files are kept, so use the prompt above to update. Run in the root of this repository.
 
 ```bash
-mkdir -p ~/.claude
+mkdir -p ~/.claude/agents
 cp -rn instructions ~/.claude/
+cp -n agents/*.md ~/.claude/agents/
 cp -n instructions/CLAUDE.template.md ~/.claude/CLAUDE.md
 ```
 
 Into a single project, with `BLOODFLOW` set to the path of this repository. Commit `.claude/` afterwards.
 
 ```bash
-mkdir -p .claude
+mkdir -p .claude/agents
 cp -rn "$BLOODFLOW/instructions" .claude/
+cp -n "$BLOODFLOW"/agents/*.md .claude/agents/
 cp -n "$BLOODFLOW/instructions/CLAUDE.template.md" .claude/CLAUDE.md
 ```
 

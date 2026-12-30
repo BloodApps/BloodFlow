@@ -7,11 +7,11 @@ labels: [documentation, readme, guides, reference]
 
 # Documentation
 
-Scope: project documentation and code-level documentation. Use an installed skill for documentation if there is one.
+Scope: project documentation and code-level documentation. Comments in Blood code follow the `blood-doc` instruction, if active. Use an installed skill for documentation if there is one.
 
 ## Rules
 
-- Write in the language of the `language` setting. `auto` (default): follow the existing docs, English if there are none.
+- Write in the language of the `language` setting. `auto` (default): follow the existing docs, English if there are none. BloodApps repositories are always in English.
 - Verify every command, flag, path, output and example against the source. Invent nothing.
 - Do not present planned features as existing; keep them in a clearly marked section.
 - Do not duplicate content; link to it.
@@ -22,7 +22,7 @@ Scope: project documentation and code-level documentation. Use an installed skil
   - **Reference:** complete, neutral facts, structured like the thing described.
   - **Explanation:** background, design and reasons.
 - A README says what the project is, how to start, and where to read more. A runbook gives trigger, steps, checks and rollback.
-- Code comments explain intent, constraints and non-obvious behaviour, not what the code plainly says. Public interfaces get doc comments in the language's standard form.
+- Code comments explain intent, constraints and non-obvious behaviour, not what the code plainly says. Public interfaces always get doc comments in the language's standard form, in the same change as the code.
 
 ## Steps
 
