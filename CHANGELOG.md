@@ -4,8 +4,13 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- Issues follow Epic, Story and Subtask, and use GitHub's own types, fields, status and relationships instead of labels and text sections. project-manager describes how, project-workflow files each subtask as a sub-issue.
+
 ### Added
 
+- The subagent `blood-project-manager`, which plans, files and maintains issues and projects. It can use the skills `github-issues` and `github-project-management`.
 - The subagent `blood-ui-expert` for interfaces and animations. project-workflow sends UI work to it.
 - `blood-ui-expert` can use the skills `ui-ux-pro-max` and, on request, `minimalist-ui`.
 - The instruction `3d` and the subagent `blood-3d-expert` for 3D work.

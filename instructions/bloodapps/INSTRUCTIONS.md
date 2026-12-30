@@ -22,6 +22,7 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 - CI runs on every pull request and on `main`, on each system the app supports. It calls the same check script that people run by hand.
 - The main branch has a ruleset: changes only through pull requests, squash merge only, CI must pass, no force-push, no deletion. Copy `.github/rulesets/` from [BloodRunner](https://github.com/BloodApps/BloodRunner) and adjust the names of the checks.
 - Shared files have one original in BloodApps.github.io: the hooks in `.githooks/`, `.github/workflows/private-data.yml` and the shared labels in `.github/labels.yml`. Change them there first, then carry the change over. Keep each repository's own `private-data-allow.txt` and its own labels, and leave out `.githooks/test.sh`. The labels on GitHub have to be changed as well; the file alone does not do that.
+- Issues use GitHub's own types, fields, status and relationships, as `project-manager` describes. Labels only name areas and topics.
 - Creating a repository, making it public and changing its settings need my OK.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.
 
@@ -31,7 +32,7 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 2. Create the repository as private. Set the noreply address for the clone before the first commit.
 3. Add the hooks and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
 4. Check all files and the whole history for private data: `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
-5. After my OK, make it public. Then turn on the ruleset, secret scanning and push protection, set squash merges to use the pull request title, and add the repository to the shared GitHub project.
+5. After my OK, make it public. Then turn on the ruleset, secret scanning and push protection, set squash merges to use the pull request title, create a GitHub project for the app with status sync on, and link it and the shared project to the repository.
 
 ## Report
 

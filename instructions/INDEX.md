@@ -10,7 +10,7 @@ One row per instruction. Paths are `<name>/INSTRUCTIONS.md` and `<name>/config.j
 | doc | on | writing or improving documentation, README, guides, reference, runbooks, code comments | documentation, readme, guides |
 | blood-doc | on | adding or changing public Blood code, `///` comments, undocumented packages | blood, documentation |
 | task | on | breaking work into tasks, acceptance criteria, task status, what is next | tasks, planning, status |
-| project-manager | on | backlogs, milestones, grouping and prioritizing, project status | project-management, backlog, milestones |
+| project-manager | on | GitHub issues with type, fields, status and relationships; epics, stories, subtasks; backlogs, milestones, priorities, project status | project-management, issues, epics, backlog, milestones |
 | changelog | on | changelog, release notes, next version number | changelog, release-notes, semver |
 | blood | on | Blood code, packages, tests, C bindings, porting code to Blood | blood, code |
 | 3d | on | creating, changing or reviewing 3D scenes, models, explainers or animations | 3d, threejs, blender |
