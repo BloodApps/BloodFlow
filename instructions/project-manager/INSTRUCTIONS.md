@@ -79,6 +79,7 @@ Labels are for what has no place of its own: the area, the platform, topics such
 ## BloodApps projects
 
 - Every app has its own [GitHub project](https://github.com/orgs/BloodApps/projects), linked to its repository, and [BloodApps](https://github.com/orgs/BloodApps/projects/1) shows all public repositories together. New main issues belong in both; their subtasks follow by themselves.
+- A new app gets its project from the template of the organization. How to do that, and how views, workflows, charts and status updates are used, is in [github-projects.md](github-projects.md). Read it before you create or change a project.
 - The projects sync their status with the issue. Set the status on the issue.
 - Keep private repositories and their names out of the shared project and all public ones.
 

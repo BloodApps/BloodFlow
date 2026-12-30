@@ -18,7 +18,7 @@ api "$R/issues/$N" --jq '{type: .type.name, status: .status.name, parent: .paren
   dependencies: .issue_dependencies_summary}'
 ```
 
-Fields that only members may see are missing without a sign-in.
+Priority and Effort are public. The other fields are missing for people who are not members.
 
 ## Type and status
 
@@ -79,8 +79,8 @@ GitHub slows down more than about 80 new issues or comments in a minute and 500 
 
 ## Projects
 
-The project commands need a token with the scope `project`, for example `gh auth refresh -s project`.
-
 ```sh
 gh project item-add 1 --owner BloodApps --url https://github.com/BloodApps/BloodRunner/issues/1
 ```
+
+Everything else about projects, such as the template for a new app, views and workflows, is in [github-projects.md](github-projects.md).
