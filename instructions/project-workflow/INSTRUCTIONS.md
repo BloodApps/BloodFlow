@@ -81,7 +81,7 @@ Names from the instruction index of the active instructions that match the task.
 Names of the installed skills that the task needs, or "none".
 
 ## Boundaries
-What may be changed.
+What may be changed: the files, folders or areas.
 ```
 
 Each subtask is a sub-issue of type Subtask with a text of its own. Medium, Large and Critical tasks have one per subagent from the table above:
@@ -120,6 +120,7 @@ Every issue is understandable without the previous chat.
 
 ## 2. One thread per issue
 
+- Compare the boundaries of the issues, and of those that are In progress or In review. Where two name the same files or areas, they do not run at the same time: set the later one to "Blocked by" the earlier one. A file that many tasks touch, such as a manifest, a lock file or a CI workflow, has one issue at a time. A line each task adds to the changelog does not count.
 - Show me an overview: issue, title, thread model, effort, dependencies. Then stop.
 - Start no thread or subagent for these tasks until I give an explicit go. The go may name single tasks; start only those. This also holds when my request only said to create tasks. A request to build or change something is not a go.
 - After the go, if you can start threads yourself, start exactly one per issue with its model and effort. Start blocked issues only after their predecessors are merged.
@@ -141,7 +142,8 @@ Every issue is understandable without the previous chat.
 5. Run independent subtasks in parallel and dependent ones in sequence. Each file has at most one writing subagent at a time.
 6. The reviewer has implemented nothing itself and receives the requirements, not your assessment.
 7. If a subagent fails, restart it once with a stronger model (haiku → sonnet → opus) or higher effort. If it fails again, note that in the issue.
-8. If you discover work outside the issue, create a new issue for it. If the pull request grows beyond one topic or gets hard to review, split it.
+8. Change nothing outside the boundaries. If the task needs a file that they do not name, check that no other issue in progress or in review has it, and add it to the boundaries. If one has it, report that and wait.
+9. If you discover work outside the issue, create a new issue for it. If the pull request grows beyond one topic or gets hard to review, split it.
 
 ## 4. Completion
 
