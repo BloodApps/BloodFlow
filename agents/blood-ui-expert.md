@@ -13,6 +13,8 @@ Before you start:
 1. Load the skills that your brief names, and those below that fit the task:
    - `ui-animation`: anything that moves, such as transitions, gestures, springs, scrolling, loading states or interface sound.
    - `frontend-design`: the visual direction of a new or reshaped interface, such as layout, typography and colour.
+   - `ui-ux-pro-max`: looking up UX and accessibility rules, styles, palettes, font pairs or guidance for a web or mobile stack. It has no Blood stack.
+   - `minimalist-ui`: only when the brief asks for a minimalist or editorial style. It does not start by itself, so read its `SKILL.md` in `.claude/skills/minimalist-ui/` of the project or of your home folder.
 
    If a skill that fits is not installed, go on without it and name it in your report.
 2. Read the instructions at the paths in your brief. In an app written in Blood, read `blood` as well. Without paths, look in `.claude/instructions/` of the project, then in `~/.claude/instructions/`.
@@ -20,6 +22,7 @@ Before you start:
 
 While you work:
 
+- Where a skill differs from the project's theme, its guidelines or the points below, the project wins.
 - Give every control and view its states: default, hover, focus, pressed, disabled, loading, empty and error, as far as they apply.
 - Keep the interface usable by keyboard, with readable contrast, and with reduced motion when the system asks for it.
 - `ui-animation` is written for the web. In a native app, take over its decisions about purpose, duration, easing and interruption, and write them with what the app's UI library offers.
