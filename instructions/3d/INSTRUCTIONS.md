@@ -1,13 +1,13 @@
 ---
 name: "3d"
-description: "3D scenes, models and explainers: design, build, check. Use when a task creates or changes something in 3D, such as a WebGL or Three.js scene, a Blender model or a 3D animation."
+description: "3D scenes, models and explainers: design, build, check. Use when a task creates, changes or reviews something in 3D, such as a WebGL or Three.js scene, a Blender model or a 3D animation."
 argument-hint: "a 3D task, e.g. 'turn the loading bar into flowing blood cells'"
 labels: [3d, threejs, blender, visualization]
 ---
 
 # 3D work
 
-For creating or changing anything in 3D. For flat interface motion, the UI expert is enough.
+For creating, changing or reviewing anything in 3D. For flat interface motion, the UI expert is enough.
 
 ## Rules
 
@@ -17,14 +17,15 @@ For creating or changing anything in 3D. For flat interface motion, the UI exper
 - Where the scene explains something real, check the facts against a source and say what is simplified.
 - Respect reduced motion, keep controls usable by keyboard and give a still fallback where 3D cannot run.
 - Stop rendering while nothing changes or the scene is out of view.
-- The skill's output is for the web. A native app cannot run it: say so and propose how to get the result into the app before building.
+- A native app cannot run web scenes such as Three.js. It can use exported models, images or video: propose which before building.
 
 ## Steps
 
-1. Settle what the viewer should see or understand, where it runs and at which size it is looked at.
-2. Build the hardest or most distinctive object first and look at it before making more.
-3. Run the scene and inspect real frames: overview, close-up and every control. Describe only what you saw.
-4. Fix the weakest point and look again.
+1. Agree with me on the purpose of the scene and the screens it has to run on.
+2. Show me a first view of the hardest part before building the rest.
+3. Test it in the real app or page, including every control and the reduced motion setting, and keep screenshots as evidence.
+
+A review runs step 3 and reports without changing anything.
 
 ## Report
 

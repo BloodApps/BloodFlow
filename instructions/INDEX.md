@@ -13,7 +13,7 @@ One row per instruction. Paths are `<name>/INSTRUCTIONS.md` and `<name>/config.j
 | project-manager | on | backlogs, milestones, grouping and prioritizing, project status | project-management, backlog, milestones |
 | changelog | on | changelog, release notes, next version number | changelog, release-notes, semver |
 | blood | on | Blood code, packages, tests, C bindings, porting code to Blood | blood, code |
-| 3d | on | creating or changing 3D scenes, models, explainers or animations | 3d, threejs, blender |
+| 3d | on | creating, changing or reviewing 3D scenes, models, explainers or animations | 3d, threejs, blender |
 | rust | off | Rust code, APIs, Cargo, async, performance | rust, cargo |
 | sqlite | off | SQLite schemas, migrations, queries, indexes, database errors | sqlite, database, sql |
 | ascii | off | terminal banners, loaders, progress displays, ASCII art and animations | ascii, terminal, animation |
