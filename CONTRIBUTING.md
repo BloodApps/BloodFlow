@@ -29,7 +29,7 @@ python3 scripts/check_repo.py
 It reports broken relative links in Markdown files, invalid `config.json` files and differences between [instructions/INDEX.md](instructions/INDEX.md) and the instruction folders. After a change to the script, also run its tests:
 
 ```sh
-python3 -m unittest discover -s scripts -v
+python3 -B -m unittest discover -s scripts -v
 ```
 
 CI runs both on every pull request and on every push to `main`.

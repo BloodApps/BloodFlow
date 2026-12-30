@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    python3 -m unittest discover -s scripts -v
+    python3 -B -m unittest discover -s scripts -v
 """
 
 import json
