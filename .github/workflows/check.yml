@@ -1,0 +1,24 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repository-check:
+    # A required status check refers to this name; renaming it blocks merging.
+    name: repository-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test the check script
+        run: python3 -B -m unittest discover -s scripts -v
+      - name: Check links, config.json files and the instruction index
+        run: python3 -B scripts/check_repo.py
