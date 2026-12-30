@@ -49,9 +49,12 @@ A thread never runs on opus or a stronger model unless I ask for it in a message
 | Implementer (routine) | clearly described changes | sonnet | medium |
 | Implementer (hard) | complex logic, delicate refactoring | opus | medium |
 | Documenter | document new or changed public code | sonnet | medium |
+| UI expert | design, build or review interfaces and animations | sonnet | medium |
 | Reviewer | test against "Done when" | opus | high |
 
 Add a searcher when there are large amounts of files or logs to go through. Add a documenter when a Medium, Large or Critical task adds or changes public code. It starts after the implementers and before the reviewer. For Blood code, use the subagent `blood-documenter`, if installed.
+
+When a task changes or reviews what people see or touch, such as layout, components, animations or gestures, give that subtask to a UI expert: the subagent `blood-ui-expert`, if installed. It takes the place of an implementer for that part. The reviewer stays a separate subagent. A Small task stays with the thread, which then loads the UI skills itself (`ui-animation`, `frontend-design`).
 
 ### Issue structure
 

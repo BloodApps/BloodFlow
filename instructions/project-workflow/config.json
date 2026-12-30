@@ -48,6 +48,10 @@
         "model": "sonnet",
         "effort": "medium"
       },
+      "uiExpert": {
+        "model": "sonnet",
+        "effort": "medium"
+      },
       "reviewer": {
         "model": "opus",
         "effort": "high"
