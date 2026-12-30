@@ -82,6 +82,21 @@ Labels are for what has no place of its own: the area, the platform, topics such
 - The projects sync their status with the issue. Set the status on the issue.
 - Keep private repositories and their names out of the shared project and all public ones.
 
+## Check-in
+
+Before you plan, file or report anything, compare the board with what really happened. Status in an issue is a claim; branches, pull requests and comments show the facts. Look for:
+
+- open issues whose pull request is merged or closed;
+- In progress issues without a branch, pull request or comment in the last days;
+- In review issues without an open pull request;
+- Backlog issues that nothing blocks any more, and Todo issues that something blocks;
+- work that a comment says was paused, although the reason for the pause is gone;
+- issues in progress or in review whose boundaries overlap;
+- epics whose children are all closed;
+- issues without type, priority or parent.
+
+Set a status yourself where the facts prove it. An issue that a thread is working on stays with that thread, and closing needs my OK: list those cases instead. Report what did not match, or that everything did.
+
 ## Planning rules
 
 - Read the open issues and milestones first. Extend an issue rather than filing it twice.
@@ -92,7 +107,7 @@ Labels are for what has no place of its own: the area, the platform, topics such
 
 ## Steps
 
-1. Collect issues, milestones and their state.
+1. Collect issues, milestones and their state, and do the check-in.
 2. For new work, define the goal and the epic, then its stories and tasks, then the subtasks. Shape each one with the `task` instruction, if active.
 3. File them from top to bottom: text, type, parent, fields, relationships, labels, status, project.
 4. Read every filed or changed issue back and compare it with this instruction. It is done when type, priority, the fields above, status, parent and dependencies are all set, or empty for a stated reason.
