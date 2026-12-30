@@ -5,6 +5,7 @@ One row per instruction. Paths are `<name>/INSTRUCTIONS.md` and `<name>/config.j
 | Name | Default | Use when | Labels |
 |---|---|---|---|
 | project-workflow | on | any task that creates or changes something: issues, threads, subagents, completion | workflow, planning, issues, threads, subagents |
+| bloodapps | on | starting an app or repository of BloodApps, or changing its name, description, required files, CI, branch rules, labels | bloodapps, repository, guidelines |
 | git | on | git work: status, diffs, history, branches, commits, syncing, worktrees | git, commits, branches |
 | doc | on | writing or improving documentation, README, guides, reference, runbooks, code comments | documentation, readme, guides |
 | task | on | breaking work into tasks, acceptance criteria, task status, what is next | tasks, planning, status |
