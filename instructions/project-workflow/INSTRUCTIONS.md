@@ -21,6 +21,7 @@ Applies to every task that creates or changes something. Answer pure questions d
 
 1. Look at the project and the open tasks. If one already fits, extend it instead of creating a new one.
 2. Split the request into tasks that one thread each can finish and verify on its own, and that each end in one small pull request with one topic. Prefer several small ones to a large one, because they are easier to review. A small task stays a single issue.
+   A new app with a window or a screen starts with a task for its prototype, which the tasks that build the interface wait for. In BloodApps, `bloodapps` says how.
 3. Classify each task (see below).
 4. Create them:
    - **With GitHub access:** one main issue per task in the project's repository, and one sub-issue per subtask. Type, fields, status and relationships go into GitHub's own places, as `project-manager` describes; labels only name the area and similar topics. If the repository has no issue types or fields, keep the sections "Thread", "Subtasks and delegation" and "Dependencies" in the text.
