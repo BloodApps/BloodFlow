@@ -32,7 +32,7 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 2. Create the repository as private. Set the noreply address for the clone before the first commit.
 3. Add the hooks and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
 4. Check all files and the whole history for private data: `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
-5. After my OK, make it public. Then turn on the ruleset, secret scanning and push protection, set squash merges to use the pull request title, create a GitHub project for the app with status sync on, and link it and the shared project to the repository.
+5. After my OK, make it public. Then turn on the ruleset, secret scanning and push protection, set squash merges to use the pull request title, and create the GitHub project for the app from the template, as `github-projects.md` of `project-manager` describes.
 
 ## Report
 
