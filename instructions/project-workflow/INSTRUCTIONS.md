@@ -81,7 +81,7 @@ Names from the instruction index of the active instructions that match the task.
 Names of the installed skills that the task needs, or "none".
 
 ## Boundaries
-What may be changed.
+What may be changed: files or folders, as narrow as possible.
 ```
 
 Each subtask is a sub-issue of type Subtask with a text of its own. Medium, Large and Critical tasks have one per subagent from the table above:
@@ -120,6 +120,7 @@ Every issue is understandable without the previous chat.
 
 ## 2. One thread per issue
 
+- Compare the boundaries of the issues, and of those that are In progress or In review. Where they overlap, they do not run at the same time: an issue already In progress or In review goes first, then existing dependencies decide, then priority. Set the other one to "Blocked by" it and to Backlog, and say in the overview that the only reason is the overlap. If my go names only the waiting issue and the other has not started, turn the dependency around. A file that many tasks touch, such as a manifest, a lock file or a CI workflow, has one issue at a time. A line each task adds to the changelog does not count.
 - Show me an overview: issue, title, thread model, effort, dependencies. Then stop.
 - Start no thread or subagent for these tasks until I give an explicit go. The go may name single tasks; start only those. This also holds when my request only said to create tasks. A request to build or change something is not a go.
 - After the go, if you can start threads yourself, start exactly one per issue with its model and effort. Start blocked issues only after their predecessors are merged.
@@ -127,7 +128,7 @@ Every issue is understandable without the previous chat.
 
 ## 3. Work on an issue (work thread)
 
-1. Read the whole issue with its fields, relationships and subtasks. If a dependency is still open, report that and wait. Set the status to In progress. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
+1. Read the whole issue with its fields, relationships and subtasks. If a dependency is still open, report that and wait. If "Boundaries" is missing, work them out from the context and write them into the issue. Compare them with those of the other issues In progress or In review: if they overlap, set "Blocked by", leave the status at Backlog, report it and wait. Otherwise set the status to In progress. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
 2. Work on your own branch `issue-<no.>-<short-name>`.
 3. Start one subagent per subtask, exactly as its fields say, and set `model` and `effort` explicitly on every call. Set the subtask to In progress when its subagent starts, and to Done when its criteria are met and ticked. Give each subagent the absolute paths of the instruction files it needs. Do not use forks, because they inherit the thread's model and effort.
 4. Every subagent brief is understandable without the chat. It starts from the text of the subtask and contains:
@@ -141,16 +142,30 @@ Every issue is understandable without the previous chat.
 5. Run independent subtasks in parallel and dependent ones in sequence. Each file has at most one writing subagent at a time.
 6. The reviewer has implemented nothing itself and receives the requirements, not your assessment.
 7. If a subagent fails, restart it once with a stronger model (haiku → sonnet → opus) or higher effort. If it fails again, note that in the issue.
-8. If you discover work outside the issue, create a new issue for it. If the pull request grows beyond one topic or gets hard to review, split it.
+8. Change nothing outside the boundaries, except the task's own changelog line. If the task needs another file, check that no other issue In progress or In review has it, and add it to the boundaries with a comment that says why. Ask me first if the issue or I excluded that file, or if it changes the goal. If another issue has it, set "Blocked by", report it and go on with what does not need the file. If that issue also waits for this one, stop and ask me which goes first.
+9. If you discover work outside the issue, create a new issue for it. If the pull request grows beyond one topic or gets hard to review, split it.
 
 ## 4. Completion
 
-- Tick off the fulfilled criteria and comment on the issue: result, verification, open points, models and effort levels actually used.
+- Tick off the fulfilled criteria and close the work with the handoff comment below on the issue. Write it so that someone who has not seen the thread can carry on. A thread that stops before it is finished writes it too, names its branch, and sets the issue to Todo, or to Backlog if something blocks it. If unmerged work is left on the branch, it says so under Open, so that I can decide whether others may use these files.
 - With GitHub: open a pull request with `Closes #<no.>` and merge it without asking me, as a squash merge and only when CI is green. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it. If `autoMerge` is false, merge only after I approve.
 - If users notice the change, the pull request adds a line to the changelog, if the project has one.
 - Close the subtasks before the main issue. Then set each issue that waited only for this one from Backlog to Todo.
-- Without GitHub: update the entry in `TASKS.md`.
+- Without GitHub: update the entry in `TASKS.md` and put the handoff there. Without git, name the files checked instead of a commit.
 - If a criterion is not met, the task stays open.
+
+### Handoff comment
+
+```markdown
+## Handoff
+- **Result:** what is done, and what is not
+- **Checked:** how, with the outcome, at commit `<short hash>`
+- **Open:** open points and decisions that are needed, or "none"
+- **Next:** what comes next and what it needs to know, or "nothing". This is a hint, not a go
+- **Models used:** roles with model and effort
+```
+
+A check counts only for the commit it ran on. Name the last commit of the pull request branch; the squash merge needs no new check. After a later change, check again and update the comment.
 
 ## Precedence
 

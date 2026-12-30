@@ -82,6 +82,21 @@ Labels are for what has no place of its own: the area, the platform, topics such
 - The projects sync their status with the issue. Set the status on the issue.
 - Keep private repositories and their names out of the shared project and all public ones.
 
+## Check-in
+
+Before you plan, file or report anything, compare the board of the repositories that the request touches with what really happened. Status in an issue is a claim; branches, pull requests and comments show the facts. Look for:
+
+- open issues whose pull request is merged or closed, unless it says `Refs` and the handoff names what is open;
+- In progress issues without a branch, pull request or comment in the last days;
+- In review issues without an open pull request;
+- Backlog issues, except ideas, that nothing blocks any more and that need no decision, and Todo issues that something blocks;
+- work that a comment says was paused, although the reason for the pause is gone;
+- issues in progress or in review whose boundaries overlap;
+- epics whose children are all closed;
+- issues without type or priority, subtasks without a parent, and main issues without an epic or milestone that are not marked as unscheduled.
+
+Set only Backlog, Todo or In review yourself, and only where the facts prove it. Leave every issue that is In progress as it is, also when it looks abandoned, and close nothing without my OK, epics included: list those cases. If I only asked a question, change nothing and list everything. The check-in starts and resumes no work: list paused work that could go on, and wait for my go. Report what did not match, or that everything did.
+
 ## Planning rules
 
 - Read the open issues and milestones first. Extend an issue rather than filing it twice.
@@ -92,7 +107,7 @@ Labels are for what has no place of its own: the area, the platform, topics such
 
 ## Steps
 
-1. Collect issues, milestones and their state.
+1. Collect issues, milestones and their state, and do the check-in.
 2. For new work, define the goal and the epic, then its stories and tasks, then the subtasks. Shape each one with the `task` instruction, if active.
 3. File them from top to bottom: text, type, parent, fields, relationships, labels, status, project.
 4. Read every filed or changed issue back and compare it with this instruction. It is done when type, priority, the fields above, status, parent and dependencies are all set, or empty for a stated reason.

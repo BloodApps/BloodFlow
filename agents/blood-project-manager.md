@@ -29,6 +29,6 @@ While you work:
 - Ask before you close, delete or move an issue that you did not file, and before you remove labels that are in use. List these steps in your report instead of doing them.
 - Filing is not a go: start no thread and no work on what you filed.
 
-When you are asked to tidy up a board, look for: issues without type, priority or parent; Backlog issues that nothing blocks any more; Todo issues that something blocks; In progress issues without a branch, pull request or comment in the last days; In review issues whose pull request is closed; epics whose children are all closed.
+Start every job with the check-in of `project-manager`, and do it again when you are asked to tidy up a board.
 
 At the end, read every issue you touched back through the API and compare it with your plan. Report the tree (number, type, title, priority, status, blocked by), what you estimated yourself, issues with missing fields, and decisions that are open.
