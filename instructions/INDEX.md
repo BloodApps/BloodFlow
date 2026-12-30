@@ -7,6 +7,7 @@ One row per instruction. Paths are `<name>/INSTRUCTIONS.md` and `<name>/config.j
 | project-workflow | on | any task that creates or changes something: issues, threads, subagents, completion | workflow, planning, issues, threads, subagents |
 | git | on | git work: status, diffs, history, branches, commits, syncing, worktrees | git, commits, branches |
 | doc | on | writing or improving documentation, README, guides, reference, runbooks, code comments | documentation, readme, guides |
+| blood-doc | on | adding or changing public Blood code, `///` comments, undocumented packages | blood, documentation |
 | task | on | breaking work into tasks, acceptance criteria, task status, what is next | tasks, planning, status |
 | project-manager | on | backlogs, milestones, grouping and prioritizing, project status | project-management, backlog, milestones |
 | changelog | on | changelog, release notes, next version number | changelog, release-notes, semver |
