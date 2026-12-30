@@ -11,9 +11,9 @@ Thank you for helping. Contributions are released under the [MIT license](LICENS
 
 ## Writing instructions
 
-- Write in English, short, and addressed to Claude. Keep the text useful in every project.
+- Write in English, short, and addressed to Claude. Keep the text useful in every project; what only holds for BloodApps says so.
 - To add an instruction, follow the steps at the end of [instructions/INDEX.md](instructions/INDEX.md).
-- Keep three things in step: the default in the index table, `active` in `config.json`, and the list of defaults in [instructions/README.md](instructions/README.md).
+- Keep the default in the index table and `active` in `config.json` the same.
 - A setting in `config.json` needs an entry under both `defaults` and `options`, and the text has to say what it does.
 
 ## Commits

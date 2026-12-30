@@ -6,6 +6,9 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
-- Fifteen instructions with their index, settings and install guide. On by default: `project-workflow`, `git`, `doc`, `task`, `project-manager`, `changelog`. Off by default: `rust`, `sqlite`, `ascii`, `bash`, `create-agent`, `cli-ux`, `delegator`, `opentui`, `typescript`.
+- Eighteen instructions with their index, settings and install guide. On by default: `project-workflow`, `bloodapps`, `git`, `doc`, `blood-doc`, `task`, `project-manager`, `changelog`, `blood`. Off by default: `rust`, `sqlite`, `ascii`, `bash`, `create-agent`, `cli-ux`, `delegator`, `opentui`, `typescript`.
+- The subagent `blood-documenter`, which documents Blood code.
+- Tasks are cut into small pull requests with one topic, and merged by squash.
+- Every subagent brief names the skills to load, and new public code is always documented.
 
 [Unreleased]: https://github.com/BloodApps/BloodFlow/commits/main

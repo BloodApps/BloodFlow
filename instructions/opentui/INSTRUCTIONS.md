@@ -7,7 +7,7 @@ labels: [opentui, tui, terminal, ui, layout]
 
 # OpenTUI interfaces
 
-For building or changing terminal user interfaces with OpenTUI.
+For building or changing terminal user interfaces with OpenTUI. BloodApps apps use Blood's own package `tui` instead, see `blood guide ui`.
 
 ## Rules
 

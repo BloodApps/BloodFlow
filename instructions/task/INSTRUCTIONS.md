@@ -15,7 +15,7 @@ Scope: the quality of tasks and the state of the task list. Tasks are GitHub iss
 - Read the open tasks before creating or changing any. Extend an existing task rather than duplicating it.
 - Title each task with a verb and an outcome.
 - Each "Done when" criterion is observable as pass or fail: a command to run, a Given/When/Then case, or a concrete check. Code tasks name at least one command.
-- Split until each task fits one thread and can be verified on its own, usually 3 to 7 parts for a larger feature. Do not split further than that.
+- Split until each task fits one thread and can be verified on its own, usually 3 to 7 parts for a larger feature. Each part ends in one pull request that is quick to review.
 - Do not mark a task done unless its criteria have been verified.
 - If a task needs paid external services or AI models, show me the options with estimated cost and get my approval before creating it.
 

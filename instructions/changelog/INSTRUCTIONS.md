@@ -21,11 +21,12 @@ Scope: the changelog file (`file` setting, default `CHANGELOG.md`), release note
   - `revert`: remove the unreleased entry, or note the removal if it was released
   - `!` or `BREAKING CHANGE`, any type: mark the entry as breaking and put it first
 - Version bump: breaking is major, else `feat` is minor, else `fix` is patch, else none. Also patch for user-visible `perf`. Before 1.0.0, a breaking change bumps minor.
+- Each pull request that users notice adds its own line under `[Unreleased]`.
 - Never set a version number or tag I have not agreed to. Do not tag or publish unless asked.
 
 ## Steps
 
-1. Read the changelog, the version in the project's manifest and the release tags.
+1. Read the changelog, the version in the project's manifest and the release tags. In repositories with squash merges, the commits on the main branch are the pull request titles.
 2. Read the commits since the last release or entry. Without any release, collect everything under `[Unreleased]`.
 3. Write the entries; on release, move them into a version section and leave an empty `[Unreleased]`.
 4. Propose the version bump with its reason.

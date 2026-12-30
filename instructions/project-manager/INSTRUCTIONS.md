@@ -15,6 +15,8 @@ Scope: the layer above single tasks: goals, milestones, backlog and priorities. 
 - Read the current tasks and milestones first.
 - A project has a name, a purpose and milestones. A milestone has a verifiable goal and, if I gave one, a date.
 - Group tasks with what the task store offers: GitHub milestones, labels or projects, or headings in `TASKS.md`.
+- BloodApps has one [GitHub project](https://github.com/orgs/BloodApps/projects/1) for all public repositories, with a view per app. Every new issue of these repositories belongs in it. Its status is Todo, In Progress or Done. Keep private repositories and their names out of it.
+- Priority and readiness are labels: `priority: high`, `medium` or `low`, and `status: ready` or `status: blocked`.
 - Every open task belongs to a milestone or to an explicitly unscheduled backlog. Report those that belong to neither.
 - Prioritize by stated facts (deadline, dependencies, value, effort), not by guesswork. Ask when priorities conflict.
 - Do not invent dates, estimates or status.

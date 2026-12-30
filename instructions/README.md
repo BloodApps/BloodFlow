@@ -1,10 +1,11 @@
 # Instructions
 
-Instructions for Claude Code that work in every project. Each one has its own folder with `INSTRUCTIONS.md` (header and text) and `config.json` (defaults and allowed options). Examples and other material go in the same folder.
+Instructions for Claude Code. They work in every project; what only holds for BloodApps says so. Each one has its own folder with `INSTRUCTIONS.md` (header and text) and `config.json` (defaults and allowed options). Examples and other material go in the same folder.
 
 - `INDEX.md`: all instructions with default state, use and labels
 - `CLAUDE.template.md`: the `CLAUDE.md` that loads the index
-- `<name>/`: one instruction. On by default: `project-workflow`, `git`, `doc`, `task`, `project-manager`, `changelog`. The others are off.
+- `../agents/`: subagents that work by these instructions, one file each
+- `<name>/`: one instruction. The index says which ones are on by default.
 
 Only the index is in context. An instruction's text is read when it is active and matches the task.
 
