@@ -16,7 +16,7 @@ A reference to an inactive instruction, including `project-workflow`, does not a
 
 `project-workflow` matches every task that creates or changes something. Pure questions do not need it.
 
-Threads and subagents load for themselves: when you start one, give it the absolute paths of the `INSTRUCTIONS.md` and `config.json` files it needs, plus any project overrides, and tell it to read them. Do not paste their text into the brief.
+Threads and subagents load for themselves: when you start one, give it the absolute paths of the `INSTRUCTIONS.md` and `config.json` files it needs, plus any project overrides, and the names of the skills it must load, or "none". Tell it to read and load them first. Do not paste their text into the brief.
 
 ## Project configuration
 
