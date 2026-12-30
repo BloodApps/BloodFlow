@@ -11,9 +11,12 @@ Only the index is in context. An instruction's text is read when it is active an
 
 ## Skills
 
-The subagent `blood-ui-expert` uses skills that are not part of this repository:
+The subagents `blood-ui-expert` and `blood-3d-expert` use skills that are not part of this repository:
 
 - `ui-animation` from [mblode/agent-skills](https://github.com/mblode/agent-skills): `npx skills add https://github.com/mblode/agent-skills --skill ui-animation -g -a claude-code` installs it for all projects. Without `-g` it goes into the current project.
+- `ui-ux-pro-max` from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): `npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code`. It needs Python 3. Install only this skill: the project's own installer adds further ones that call paid services.
+- `minimalist-ui` from [Leonxlnx/taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics): `npx skills add https://github.com/Leonxlnx/taste-skill-classics --skill minimalist-ui -g -a claude-code`
+- `3dviz-pro-max` from [viettranx/3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max), for `blood-3d-expert`: `npx skills add https://github.com/viettranx/3dviz-pro-max --skill 3dviz-pro-max -g -a claude-code`. It needs Python 3, and Node for its web scenes.
 - `frontend-design`: a plugin for Claude Code, installed with `/plugin install frontend-design@claude-plugins-official`.
 
 A skill is text that Claude follows, so read a new or updated one before you use it.

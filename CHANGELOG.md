@@ -7,6 +7,9 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 ### Added
 
 - The subagent `blood-ui-expert` for interfaces and animations. project-workflow sends UI work to it.
+- `blood-ui-expert` can use the skills `ui-ux-pro-max` and, on request, `minimalist-ui`.
+- The instruction `3d` and the subagent `blood-3d-expert` for 3D work.
+- Both experts are set up for Blood: in apps they write interfaces and 3D in Blood.
 - Eighteen instructions with their index, settings and install guide. On by default: `project-workflow`, `bloodapps`, `git`, `doc`, `blood-doc`, `task`, `project-manager`, `changelog`, `blood`. Off by default: `rust`, `sqlite`, `ascii`, `bash`, `create-agent`, `cli-ux`, `delegator`, `opentui`, `typescript`.
 - The subagent `blood-documenter`, which documents Blood code.
 - Tasks are cut into small pull requests with one topic, and merged by squash.
