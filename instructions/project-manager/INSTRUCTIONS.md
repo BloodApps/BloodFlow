@@ -84,18 +84,18 @@ Labels are for what has no place of its own: the area, the platform, topics such
 
 ## Check-in
 
-Before you plan, file or report anything, compare the board with what really happened. Status in an issue is a claim; branches, pull requests and comments show the facts. Look for:
+Before you plan, file or report anything, compare the board of the repositories that the request touches with what really happened. Status in an issue is a claim; branches, pull requests and comments show the facts. Look for:
 
-- open issues whose pull request is merged or closed;
+- open issues whose pull request is merged or closed, unless it says `Refs` and the handoff names what is open;
 - In progress issues without a branch, pull request or comment in the last days;
 - In review issues without an open pull request;
-- Backlog issues that nothing blocks any more, and Todo issues that something blocks;
+- Backlog issues, except ideas, that nothing blocks any more and that need no decision, and Todo issues that something blocks;
 - work that a comment says was paused, although the reason for the pause is gone;
 - issues in progress or in review whose boundaries overlap;
 - epics whose children are all closed;
-- issues without type, priority or parent.
+- issues without type or priority, subtasks without a parent, and main issues without an epic or milestone that are not marked as unscheduled.
 
-Set a status yourself where the facts prove it. An issue that a thread is working on stays with that thread, and closing needs my OK: list those cases instead. Report what did not match, or that everything did.
+Set only Backlog, Todo or In review yourself, and only where the facts prove it. Leave every issue that is In progress as it is, also when it looks abandoned, and close nothing without my OK, epics included: list those cases. If I only asked a question, change nothing and list everything. The check-in starts and resumes no work: list paused work that could go on, and wait for my go. Report what did not match, or that everything did.
 
 ## Planning rules
 
