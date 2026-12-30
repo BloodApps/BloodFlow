@@ -154,6 +154,24 @@ class CheckRepoTest(unittest.TestCase):
         self.write("page.md", "[out](shortcut.md)\n")
         self.assert_fails("page.md:1: link leaves the repository: shortcut.md")
 
+    def test_link_that_cannot_be_looked_up(self):
+        for case, target in (("null byte", "%00"), ("long name", "a" * 300)):
+            with self.subTest(case):
+                self.write("page.md", f"[a]({target})\n[b](no.md)\n")
+                result = self.run_check()
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertIn("page.md:1: link target ", result.stderr)
+                self.assertIn("page.md:2: link target does not exist: no.md", result.stderr)
+
+    def test_json_nested_too_deeply(self):
+        self.write("other/config.json", "[" * 100000 + "]" * 100000)
+        self.write("page.md", "[b](no.md)\n")
+        self.assert_fails(
+            "page.md:1: link target does not exist: no.md",
+            "other/config.json:1: cannot be parsed: nested too deeply",
+        )
+
     def test_invalid_json(self):
         self.write("other/config.json", '{\n  "a": 1\n  "b": 2\n}\n')
         self.assert_fails("other/config.json:3: not valid JSON")

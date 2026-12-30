@@ -136,11 +136,15 @@ def link_problem(root, source, target):
         return None
     base = root if path.startswith("/") else source.parent
     resolved = Path(os.path.normpath(base / path.lstrip("/")))
-    # normpath catches "..", realpath catches symlinks that point elsewhere.
-    if not resolved.is_relative_to(root) or not Path(os.path.realpath(resolved)).is_relative_to(root):
-        return f"link leaves the repository: {target}"
-    if not resolved.exists():
-        return f"link target does not exist: {target}"
+    try:
+        # normpath catches "..", realpath catches symlinks that point elsewhere.
+        real = Path(os.path.realpath(resolved))
+        if not resolved.is_relative_to(root) or not real.is_relative_to(root):
+            return f"link leaves the repository: {target}"
+        if not resolved.exists():
+            return f"link target does not exist: {target}"
+    except (OSError, ValueError):  # for example a null byte or a name that is too long
+        return f"link target cannot be checked: {target}"
     return None
 
 
@@ -178,6 +182,8 @@ def check_json(root, problems):
             problems.append((name, error.lineno, f"not valid JSON: {error.msg}"))
         except ValueError as error:
             problems.append((name, 1, f"not valid JSON: {error}"))
+        except RecursionError:
+            problems.append((name, 1, "cannot be parsed: nested too deeply"))
     return configs
 
 
