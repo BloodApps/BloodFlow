@@ -20,10 +20,11 @@ Applies to every task that creates or changes something. Answer pure questions d
 ## 1. Create tasks (before any implementation)
 
 1. Look at the project and the open tasks. If one already fits, extend it instead of creating a new one.
-2. Split the request into tasks that one thread each can finish and verify on its own. A small task stays a single issue.
+2. Split the request into tasks that one thread each can finish and verify on its own, and that each end in one small pull request with one topic. Prefer several small ones to a large one, because they are easier to review. A small task stays a single issue.
 3. Classify each task (see below).
 4. Create them:
-   - **With GitHub access:** one GitHub issue per task in the project's repository.
+   - **With GitHub access:** one GitHub issue per task in the project's repository. If the repository has a `.github/labels.yml`, give the issue labels from it: type, area, priority, and `status: ready` or `status: blocked`.
+   - **In BloodApps repositories:** write issues, pull requests and comments in English, whatever language I write in. Add issues of public repositories to the [shared GitHub project](https://github.com/orgs/BloodApps/projects/1). If you cannot reach it, tell me which ones are missing.
    - **Without GitHub access:** a file `TASKS.md` with the same structure per task. Without file access: a list in the chat.
 5. Keep passwords, keys and personal data out of issues.
 
@@ -47,9 +48,10 @@ A thread never runs on opus or a stronger model unless I ask for it in a message
 | Planner | architecture, solution design | opus | high |
 | Implementer (routine) | clearly described changes | sonnet | medium |
 | Implementer (hard) | complex logic, delicate refactoring | opus | medium |
+| Documenter | document new or changed public code | sonnet | medium |
 | Reviewer | test against "Done when" | opus | high |
 
-Add a searcher when there are large amounts of files or logs to go through.
+Add a searcher when there are large amounts of files or logs to go through. Add a documenter when a Medium, Large or Critical task adds or changes public code. It starts after the implementers and before the reviewer. For Blood code, use the subagent `blood-documenter`, if installed.
 
 ### Issue structure
 
@@ -62,9 +64,13 @@ Relevant files, what is known, what has been ruled out.
 
 ## Done when
 - [ ] verifiable criterion
+- [ ] new and changed public code is documented (code tasks)
 
 ## Instructions
 Names from the instruction index of the active instructions that match the task.
+
+## Skills
+Names of the installed skills that the task needs, or "none".
 
 ## Thread
 Level: <level> · model: <model> · effort: <effort>
@@ -91,7 +97,7 @@ Every issue is understandable without the previous chat.
 
 ## 3. Work on an issue (work thread)
 
-1. Read the whole issue. If a dependency is still open, report that and wait. Then read the instructions listed under "Instructions" and their config. If the issue has no such section, choose them from the instruction index.
+1. Read the whole issue. If a dependency is still open, report that and wait. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
 2. Work on your own branch `issue-<no.>-<short-name>`.
 3. Start the subagents exactly as listed in the delegation table and set `model` and `effort` explicitly on every call. Give each subagent the absolute paths of the instruction files it needs. Do not use forks, because they inherit the thread's model and effort.
 4. Every subagent brief is understandable without the chat and contains:
@@ -100,16 +106,19 @@ Every issue is understandable without the previous chat.
    - **Boundaries:** what it may change
    - **Done when:** a verifiable criterion
    - **Instructions:** absolute paths of the `INSTRUCTIONS.md` and `config.json` files it needs, plus project overrides
+   - **Skills:** the names of the skills it must load before it starts, for example the one for commits if it commits. Say "none" if none fits, so that it is a decision and not an oversight
    - **Return:** result, evidence (file:line, test output), open points
 5. Run independent subtasks in parallel and dependent ones in sequence. Each file has at most one writing subagent at a time.
 6. The reviewer has implemented nothing itself and receives the requirements, not your assessment.
 7. If a subagent fails, restart it once with a stronger model (haiku → sonnet → opus) or higher effort. If it fails again, note that in the issue.
-8. If you discover work outside the issue, create a new issue for it.
+8. If you discover work outside the issue, create a new issue for it. If the pull request grows beyond one topic or gets hard to review, split it.
 
 ## 4. Completion
 
 - Tick off the fulfilled criteria and comment on the issue: result, verification, open points, models and effort levels actually used.
-- With GitHub: open a pull request with `Closes #<no.>` and merge it without asking me. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it. If `autoMerge` is false, merge only after I approve.
+- With GitHub: open a pull request with `Closes #<no.>` and merge it without asking me, as a squash merge and only when CI is green. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it. If `autoMerge` is false, merge only after I approve.
+- If users notice the change, the pull request adds a line to the changelog, if the project has one.
+- Set issues that waited only for this one from `status: blocked` to `status: ready`, if the repository uses these labels.
 - Without GitHub: update the entry in `TASKS.md`.
 - If a criterion is not met, the task stays open.
 
