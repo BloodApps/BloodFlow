@@ -17,7 +17,7 @@ For creating, changing or reviewing anything in 3D. For flat interface motion, t
 - Where the scene explains something real, check the facts against a source and say what is simplified.
 - Respect reduced motion, keep controls usable by keyboard and give a still fallback where 3D cannot run.
 - Stop rendering while nothing changes or the scene is out of view.
-- A native app cannot run web scenes such as Three.js. It can use exported models, images or video: propose which before building.
+- Apps are written in Blood. They cannot run web scenes such as Three.js: draw in Blood, or use exported models, images or video. Find out what works and propose it before building.
 
 ## Steps
 
