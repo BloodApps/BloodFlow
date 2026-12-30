@@ -14,6 +14,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- The subagent `blood-discord-expert`, which plans and reviews Discord servers: channels, roles, safety settings, texts and GitHub webhooks.
 - A guide to GitHub Projects in project-manager: the template for new apps, views, workflows, charts and status updates.
 - The subagent `blood-project-manager`, which plans, files and maintains issues and projects. It can use the skills `github-issues` and `github-project-management`.
 - The subagent `blood-ui-expert` for interfaces and animations. project-workflow sends UI work to it.
