@@ -2,4 +2,30 @@
 
 Working instructions for Claude Code, shared by all BloodApps projects.
 
-Status: being set up. The tasks are in the issues.
+They tell Claude how to work here: plan first and write issues, start only after a go, give each issue its own thread, delegate with a set model and effort, check the result, then open a pull request. Further instructions cover Git, documentation, task planning, project management and changelogs. Instructions for single topics such as Rust, SQLite or shell scripts are included but off by default.
+
+Only a short index is always loaded. Claude reads the text of an instruction when it matches the task, so the rest costs no context.
+
+## Start
+
+Paste this into a new Claude Code chat to install them for all your projects:
+
+```text
+Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) for all my projects. Follow the section "Install by prompt" in instructions/README.md.
+```
+
+[instructions/README.md](instructions/README.md) also explains how to install them for a single project, by command, and how to switch instructions on or off per project.
+
+## What is where
+
+- [instructions/INDEX.md](instructions/INDEX.md): all instructions, when each one applies and whether it is on by default
+- `instructions/<name>/`: one instruction, with its text in `INSTRUCTIONS.md` and its settings in `config.json`
+- [instructions/CLAUDE.template.md](instructions/CLAUDE.template.md): the `CLAUDE.md` that loads the index
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in the [changelog](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE)
