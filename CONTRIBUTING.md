@@ -9,7 +9,7 @@ Thank you for helping. Contributions are released under the [MIT license](LICENS
 3. Change one thing.
 4. Open a pull request against `main` with `Closes #<number>`.
 
-The labels are listed in [.github/labels.yml](.github/labels.yml). An issue with `status: ready` is free to take. All open issues are also in the [BloodApps project](https://github.com/orgs/BloodApps/projects/1).
+An issue with the status Todo that nothing blocks is free to take. The labels are listed in [.github/labels.yml](.github/labels.yml). All open issues are also in the [BloodApps project](https://github.com/orgs/BloodApps/projects/1).
 
 ## Writing instructions
 

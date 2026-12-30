@@ -23,8 +23,8 @@ Applies to every task that creates or changes something. Answer pure questions d
 2. Split the request into tasks that one thread each can finish and verify on its own, and that each end in one small pull request with one topic. Prefer several small ones to a large one, because they are easier to review. A small task stays a single issue.
 3. Classify each task (see below).
 4. Create them:
-   - **With GitHub access:** one GitHub issue per task in the project's repository. If the repository has a `.github/labels.yml`, give the issue labels from it: type, area, priority, and `status: ready` or `status: blocked`.
-   - **In BloodApps repositories:** write issues, pull requests and comments in English, whatever language I write in. Add issues of public repositories to the [shared GitHub project](https://github.com/orgs/BloodApps/projects/1). If you cannot reach it, tell me which ones are missing.
+   - **With GitHub access:** one main issue per task in the project's repository, and one sub-issue per subtask. Type, fields, status and relationships go into GitHub's own places, as `project-manager` describes; labels only name the area and similar topics. If the repository has no issue types or fields, keep the sections "Thread", "Subtasks and delegation" and "Dependencies" in the text.
+   - **In BloodApps repositories:** write issues, pull requests and comments in English, whatever language I write in. Add the main issues to the project of the app, and those of public repositories to the [shared GitHub project](https://github.com/orgs/BloodApps/projects/1) as well. If you cannot reach one, tell me which issues are missing there.
    - **Without GitHub access:** a file `TASKS.md` with the same structure per task. Without file access: a list in the chat.
 5. Keep passwords, keys and personal data out of issues.
 
@@ -61,6 +61,8 @@ When a task changes or reviews what people see or touch, such as layout, compone
 
 ### Issue structure
 
+The main issue describes the whole task:
+
 ```markdown
 ## Goal
 What should be achieved and why.
@@ -78,19 +80,41 @@ Names from the instruction index of the active instructions that match the task.
 ## Skills
 Names of the installed skills that the task needs, or "none".
 
-## Thread
-Level: <level> · model: <model> · effort: <effort>
-
-## Subtasks and delegation
-| No. | Subtask | Role | model | effort | waits for |
-|---|---|---|---|---|---|
-
 ## Boundaries
 What may be changed.
-
-## Dependencies
-Blocked by: #<no.> or "none"
 ```
+
+Each subtask is a sub-issue of type Subtask with a text of its own. Medium, Large and Critical tasks have one per subagent from the table above:
+
+```markdown
+## Goal
+What this step achieves for the main issue.
+
+## Context
+What this step needs to know: files, decisions, results of the steps before it.
+
+## To do
+The work, step by step.
+
+## Done when
+- [ ] verifiable criterion
+
+## Skills
+Names of the installed skills to load, or "none".
+
+## Hands over
+What the next step or the main issue gets from it.
+```
+
+The rest is not text but a field or relationship of the issue:
+
+| What | Where |
+|---|---|
+| Level; model and effort of the thread | fields of the main issue, with Agent `Work thread` |
+| Role, model and effort of a subagent | fields of the subtask: Agent, Model, Model effort |
+| Order of the subtasks, dependencies on other issues | "Blocked by" |
+
+Without GitHub, `TASKS.md` or the chat holds the same as text: a section "Thread" (level, model, effort), a table "Subtasks and delegation" (No., subtask, role, model, effort, waits for) and a section "Dependencies".
 
 Every issue is understandable without the previous chat.
 
@@ -103,10 +127,10 @@ Every issue is understandable without the previous chat.
 
 ## 3. Work on an issue (work thread)
 
-1. Read the whole issue. If a dependency is still open, report that and wait. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
+1. Read the whole issue with its fields, relationships and subtasks. If a dependency is still open, report that and wait. Set the status to In progress. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
 2. Work on your own branch `issue-<no.>-<short-name>`.
-3. Start the subagents exactly as listed in the delegation table and set `model` and `effort` explicitly on every call. Give each subagent the absolute paths of the instruction files it needs. Do not use forks, because they inherit the thread's model and effort.
-4. Every subagent brief is understandable without the chat and contains:
+3. Start one subagent per subtask, exactly as its fields say, and set `model` and `effort` explicitly on every call. Set the subtask to In progress when its subagent starts, and to Done when its criteria are met and ticked. Give each subagent the absolute paths of the instruction files it needs. Do not use forks, because they inherit the thread's model and effort.
+4. Every subagent brief is understandable without the chat. It starts from the text of the subtask and contains:
    - **Goal:** what should be achieved and why
    - **Context:** relevant files, what is known, what has been ruled out
    - **Boundaries:** what it may change
@@ -124,7 +148,7 @@ Every issue is understandable without the previous chat.
 - Tick off the fulfilled criteria and comment on the issue: result, verification, open points, models and effort levels actually used.
 - With GitHub: open a pull request with `Closes #<no.>` and merge it without asking me, as a squash merge and only when CI is green. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it. If `autoMerge` is false, merge only after I approve.
 - If users notice the change, the pull request adds a line to the changelog, if the project has one.
-- Set issues that waited only for this one from `status: blocked` to `status: ready`, if the repository uses these labels.
+- Close the subtasks before the main issue. Then set each issue that waited only for this one from Backlog to Todo.
 - Without GitHub: update the entry in `TASKS.md`.
 - If a criterion is not met, the task stays open.
 
