@@ -10,6 +10,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- After the maintainer's OK, the maintainer or the agent may squash-merge a pull request, once CI is green. `CONTRIBUTING.md` and the `AGENTS.md` fallback now say so.
 - Task pull requests are merged only after the maintainer's OK: `autoMerge` of project-workflow is now off by default.
 - The part of a project that an issue touches is the multi-select field Area, no longer an `area:` label.
 - Prototypes are made in Canva until BloodStudio can make them.
