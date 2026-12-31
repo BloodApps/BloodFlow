@@ -6,6 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Prototypes are made in Canva until BloodStudio can make them.
 - A new app with an interface starts with a prototype: mockups to draw on and comment, built only after approval.
 - project-manager compares the board with reality before it plans or reports.
 - Every task ends with a handoff comment in a fixed form that names the checked commit and the next step.
@@ -14,6 +15,8 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- The instruction `new-app`, on by default: a new app is planned completely, including its platforms and devices, then prototyped and designed, then set up with Git, issues and a project, and only then built.
+- The subagent `blood-research-expert`, which finds out what a new app needs: comparable apps, libraries, costs and platform rules.
 - The subagents `blood-android-expert`, `blood-ios-expert`, `blood-macos-expert`, `blood-windows-expert` and `blood-linux-expert` for each platform's system code, builds, tests and security. project-workflow sends that work to them.
 - The subagent `blood-expert-builder`, which builds experts: it searches skills, checks them, assigns those that fit and writes its own where none does.
 - The skill `blood-skill-vetting` in the new folder `skills/`, installed like the agents.

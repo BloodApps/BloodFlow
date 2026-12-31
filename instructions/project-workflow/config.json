@@ -44,6 +44,10 @@
         "model": "opus",
         "effort": "medium"
       },
+      "researchExpert": {
+        "model": "sonnet",
+        "effort": "high"
+      },
       "documenter": {
         "model": "sonnet",
         "effort": "medium"

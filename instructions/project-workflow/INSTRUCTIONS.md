@@ -21,7 +21,7 @@ Applies to every task that creates or changes something. Answer pure questions d
 
 1. Look at the project and the open tasks. If one already fits, extend it instead of creating a new one.
 2. Split the request into tasks that one thread each can finish and verify on its own, and that each end in one small pull request with one topic. Prefer several small ones to a large one, because they are easier to review. A small task stays a single issue.
-   A new app with a window or a screen starts with a task for its prototype, which the tasks that build the interface wait for. In BloodApps, `bloodapps` says how.
+   A new app, or a new part of one that brings new screens or a new platform, is planned and prototyped before its build tasks are filed, as `new-app` says, if active. As planning thread you do that planning yourself.
 3. Classify each task (see below).
 4. Create them:
    - **With GitHub access:** one main issue per task in the project's repository, and one sub-issue per subtask. Type, fields, status and relationships go into GitHub's own places, as `project-manager` describes; labels only name the area and similar topics. If the repository has no issue types or fields, keep the sections "Thread", "Subtasks and delegation" and "Dependencies" in the text.
@@ -49,6 +49,7 @@ A thread never runs on opus or a stronger model unless I ask for it in a message
 | Planner | architecture, solution design | opus | high |
 | Implementer (routine) | clearly described changes | sonnet | medium |
 | Implementer (hard) | complex logic, delicate refactoring | opus | medium |
+| Research expert | find out what a new app or a large feature needs | sonnet | high |
 | Documenter | document new or changed public code | sonnet | medium |
 | UI expert | design, build or review interfaces and animations | sonnet | medium |
 | 3D expert | design, build or review 3D scenes, models and animations | sonnet | high |
@@ -63,6 +64,8 @@ When a task changes or reviews what people see or touch, such as layout, compone
 3D work goes to the subagent `blood-3d-expert`, if installed, instead of the UI expert. In a Small task the thread does it itself and follows the `3d` instruction, if active.
 
 When a task changes or reviews what meets one system, such as its interfaces, build, packaging, signing, tests or security, give that subtask to a platform expert: the subagent `blood-android-expert`, `blood-ios-expert`, `blood-macos-expert`, `blood-windows-expert` or `blood-linux-expert`, if installed, one for each system the task touches. It takes the place of an implementer for that part. Interfaces and animations stay with the UI expert, and the reviewer stays a separate subagent. A Small task stays with the thread, which then loads the skills that the expert names.
+
+Research on what a new app or a large feature needs, such as comparable apps, libraries, services or platform rules, goes to the subagent `blood-research-expert`, if installed.
 
 A new or changed expert subagent, and the search for skills or the check of one before it is adopted, go to the subagent `blood-expert-builder`, if installed. The thread asks me before it installs what the builder names, and tries a new expert on one task before it is called done.
 
