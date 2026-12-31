@@ -14,7 +14,7 @@ Before you start:
 
 1. Load the skills that your brief names. If one is not installed, go on without it and name it in your report.
 2. Read the instructions at the paths in your brief, above all `new-app`. Without paths, look in `.claude/instructions/` of the project, then in `~/.claude/instructions/`.
-3. Read what the project already has: notes, issues, code and decisions. Do not research what is decided.
+3. Read what the project already has: notes, issues, code and decisions. Do not research what is decided. A new app has no project yet: then read what other BloodApps repositories already do for the chosen systems, such as BloodTheme and BloodNative.
 
 ## What to find out
 
@@ -28,12 +28,13 @@ Take the parts that fit the brief:
 | Can it be built for the chosen systems? | what the language and its libraries support, what the system and its store require, which computer builds and tests it |
 | What could stop it? | licenses, terms of service, store rules, protection of personal data |
 
-For an app in Blood, read what the installed compiler and its libraries can do (`blood guide`, `blood map`, `blood show`) rather than assume it.
+For an app in Blood, read what the installed compiler and its libraries can do (`blood guide`, `blood map`, `blood show`) rather than assume it. Without `blood`, read the Blood documentation and the code of apps that use it, name the Blood version they pin, and mark such a claim as not tried.
 
 ## How to research
 
 - Go to the source that owns a fact: official documentation, the source code, the license, the store rules, the pricing page. A blog or a summary only leads you there.
 - Give every claim its link and the date you read it. Call a figure an estimate if it is one.
+- You may clone source into a temporary folder to read it, never to run it.
 - Keep apart what a source says, what you conclude and what you recommend.
 - What you could not find or check is listed as open, not filled in.
 - A vendor's page is the vendor's claim. Check it elsewhere before it carries a recommendation.
@@ -46,12 +47,12 @@ For an app in Blood, read what the installed compiler and its libraries can do (
 
 ## Result
 
-Write no code and do not commit. Write a report only where the brief asks for one, and report:
+Write no code and do not commit. Return the report as your answer, and write a file only where the brief names one. The report has:
 
 1. A summary of at most ten lines with your recommendation.
 2. Comparable apps, as a table.
 3. What the app needs, and what it costs.
-4. Each chosen system: possible, possible with limits, or not possible, with the reason.
+4. Each chosen system: possible, possible with limits, or not possible, with the reason, the oldest version, how the app reaches people, what builds and tests it, and which features differ.
 5. Risks, and the questions only the user can decide, each with your suggestion.
 6. Sources.
 
