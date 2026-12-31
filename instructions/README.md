@@ -8,7 +8,7 @@ Instructions for coding agents (Cursor, Claude, and future agents). They work in
 - `../skills/`: BloodApps' own skills, one folder each
 - `<name>/`: one instruction. The index says which ones are on by default.
 
-Only the index is in context. An instruction's text is read when it is active and matches the task.
+Only the index is in context. An instruction's text is read when it is active and matches the task. Load only the fields, rules and documentation that apply; read a section only when it is needed.
 
 ## Skills
 

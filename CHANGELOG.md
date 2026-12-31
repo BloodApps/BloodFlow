@@ -6,6 +6,8 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- Area `Instructions` is defined: use it for working instructions, agent files and skills that tell agents how to work.
+- Agents load only the fields, rules and documentation that apply to the current task. Sections load only when needed.
 - Every BloodApps repository has an `AGENTS.md` that leads other AI models and coding tools to these instructions.
 
 ### Changed

@@ -4,7 +4,7 @@ Working instructions for coding agents, shared by all BloodApps projects. They a
 
 They tell the agent how to work here: plan first and write issues (a new app is planned and prototyped before it is built), start only after a go, give each issue its own thread, delegate with a set model and effort, check the result, then open a pull request. Further instructions cover Blood code and its documentation, the rules for BloodApps repositories, Git, task planning, project management and changelogs. Instructions for single topics such as Rust, SQLite or shell scripts are included but off by default.
 
-Only a short index is always loaded. The agent reads the text of an instruction when it matches the task, so the rest costs no context.
+Only a short index is always loaded. The agent reads the text of an instruction when it matches the task, so the rest costs no context. Load only the fields, rules and documentation that apply; read a section only when it is needed.
 
 ## Start
 

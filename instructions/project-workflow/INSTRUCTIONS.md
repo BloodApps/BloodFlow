@@ -11,6 +11,8 @@ labels: [workflow, planning, issues, threads, subagents, models]
 
 Applies to every task that creates or changes something. Answer pure questions directly.
 
+Load only the parts of these instructions that the current task needs. Do not load every section, field list or extra file at once. Read a section when that step applies.
+
 ## 0. Determine your role
 
 - If you are already the planning thread in this chat (you created or extended tasks for my request), you stay it: on my go, continue at section 2, even if the go names single tasks. For a new request, continue at section 1. A work thread stays a work thread, even if it creates follow-up issues.
@@ -161,7 +163,7 @@ Every issue is understandable without the previous chat.
 
 ## 3. Work on an issue (work thread)
 
-1. Read the whole issue with its fields, relationships and subtasks. If a dependency is still open, report that and wait. If "Boundaries" is missing, work them out from the context and write them into the issue. Compare them with those of the other issues In progress or In review: if they overlap, set "Blocked by", leave the status at Backlog, report it and wait. Otherwise set the status to In progress. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
+1. Read the whole issue with its fields, relationships and subtasks. If a dependency is still open, report that and wait. If "Boundaries" is missing, work them out from the context and write them into the issue. Compare them with those of the other issues In progress or In review: if they overlap, set "Blocked by", leave the status at Backlog, report it and wait. Otherwise set the status to In progress. Then read the instructions listed under "Instructions" and their config, and load the skills listed under "Skills". Read only those files, and only the sections that apply. If the issue lacks one of these sections, choose from the instruction index or from the installed skills.
 2. Work on your own branch `issue-<no.>-<short-name>`.
 3. Start one subagent per subtask, exactly as its fields say, and set `model` and `effort` explicitly on every call. Set the subtask to In progress when its subagent starts, and to Done when its criteria are met and ticked. Give each subagent the absolute paths of the instruction files it needs. Do not use forks, because they inherit the thread's model and effort.
 4. Every subagent brief is understandable without the chat. It starts from the text of the subtask and contains:

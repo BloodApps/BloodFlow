@@ -67,6 +67,10 @@ Allowed values:
 
 A subtask takes over the priority of its main issue. Model and Model effort stay empty only when Agent is `Human`. Fable is an allowed Model value on the field; the tables in project-workflow use haiku, sonnet and opus.
 
+Area `Instructions` is a valid GitHub Area value. Use it when the issue is about the working instructions, agent files (`agents/`), BloodApps skills, or `AGENTS.md`: the texts that tell agents how to work. Combine it with other Area values when the same issue also touches those parts. Do not use `Instructions` for an app's own README or help texts; those take the Area of the app, with a topic label such as `documentation`.
+
+Load only the field names and values the current task needs. Do not load the whole field catalogue, the API file or other sections unless the task uses them.
+
 The GitHub field Agent has no value yet for Research expert, Platform expert, Expert builder or Discord expert. Map roles to field values as project-workflow describes. Do not invent a value, and do not change Agent on an existing issue.
 
 ### Status

@@ -6,11 +6,13 @@ Instructions live in the `instructions/` folder next to this file. Only the inde
 
 ## Loading on demand
 
+Load only the fields, rules and documentation that apply to the current task. Do not load everything at once. Read a section only when that section is needed.
+
 Before a task, or a later step of it, that creates or changes something, or that matches a row's "Use when":
 
 1. Work out which instructions are active: the "Default" column, overridden by the project config below.
 2. For each active instruction that matches the task, read its `INSTRUCTIONS.md` and `config.json`, then follow them.
-3. Read nothing else. Never read the text of an inactive or unrelated instruction, unless the task is to edit the instructions themselves.
+3. Read nothing else. Never read the text of an inactive or unrelated instruction, unless the task is to edit the instructions themselves. Read only the sections that apply.
 
 A reference to an inactive instruction, including `project-workflow`, does not apply.
 
