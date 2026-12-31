@@ -6,6 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- The part of a project that an issue touches is the multi-select field Area, no longer an `area:` label.
 - Prototypes are made in Canva until BloodStudio can make them.
 - A new app with an interface starts with a prototype: mockups to draw on and comment, built only after approval.
 - project-manager compares the board with reality before it plans or reports.

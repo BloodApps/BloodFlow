@@ -22,7 +22,7 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 - CI runs on every pull request and on `main`, on each system the app supports. It calls the same check script that people run by hand.
 - The main branch has a ruleset: changes only through pull requests, squash merge only, CI must pass, no force-push, no deletion. Copy `.github/rulesets/` from [BloodRunner](https://github.com/BloodApps/BloodRunner) and adjust the names of the checks.
 - Shared files have one original in BloodApps.github.io: the hooks in `.githooks/`, `.github/workflows/private-data.yml` and the shared labels in `.github/labels.yml`. Change them there first, then carry the change over. Keep each repository's own `private-data-allow.txt` and its own labels, and leave out `.githooks/test.sh`. The labels on GitHub have to be changed as well; the file alone does not do that.
-- Issues use GitHub's own types, fields, status and relationships, as `project-manager` describes. Labels only name areas and topics.
+- Issues use GitHub's own types, fields, status and relationships, as `project-manager` describes. Labels only name topics; the area is the field Area.
 - Creating a repository, making it public and changing its settings need my OK.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.
 

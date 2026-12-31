@@ -18,7 +18,7 @@ api "$R/issues/$N" --jq '{type: .type.name, status: .status.name, parent: .paren
   dependencies: .issue_dependencies_summary}'
 ```
 
-Priority and Effort are public. The other fields are missing for people who are not members.
+Area, Priority and Effort are public. The other fields are missing for people who are not members.
 
 ## Type and status
 
@@ -32,11 +32,13 @@ api "$R/planning-statuses" --jq '.[].name'
 
 ## Fields
 
-`POST` adds or changes the named fields and keeps the others. `PUT` replaces all of them.
+`POST` adds or changes the named fields and keeps the others. `PUT` replaces all of them. A multi-select
+field such as Area takes a list, and the list replaces its earlier values.
 
 ```sh
 api -X POST "$R/issues/$N/issue-field-values" --input - <<'JSON'
 {"issue_field_values": [
+  {"field_id": 52227771, "value": ["App", "Tools"]},
   {"field_id": 52123519, "value": "High"},
   {"field_id": 52194329, "value": "Reviewer"}
 ]}
@@ -45,6 +47,7 @@ JSON
 
 | Field in BloodApps | ID | Values |
 |---|---|---|
+| Area (one or several) | 52227771 | App, Desktop, CLI, API, Website, Engine, AI models, Instructions, Writer, Audio, 3D, FL Studio, Suno, Data, Theme, Browser, System, Safety, Release, Installer, Tools |
 | Priority | 52123519 | Urgent, High, Medium, Low |
 | Effort | 52123522 | High, Medium, Low |
 | Level | 52194257 | Small, Medium, Large, Critical |
