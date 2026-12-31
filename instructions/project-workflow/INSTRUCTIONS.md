@@ -75,6 +75,8 @@ The subagent `blood-discord-expert`, if installed, plans and reviews Discord ser
 
 When the Model field names a model that is unavailable (quota exhausted or not accessible), the agent falls back to the closest available model in capability and says which one, instead of failing.
 
+For programming tasks Grok 4.7 is the default. Claude Opus 5.6 is also strong at programming. Issue model fields should take this recommendation into account. The Model field keeps the allowed values Haiku, Sonnet, Opus and Fable. Opus on that field names Claude Opus 5.6. Grok 4.7 is not a Model field option; when Grok 4.7 runs the programming work, set Model to Opus so the field still records a model that is strong at programming.
+
 ### Expert roles and the Agent field
 
 An expert is the file `agents/blood-<job>-expert.md`. Its default model and effort are the matching entry under `roles` in `config.json` and the row in the table above. The GitHub field Agent must use a value that exists on the field. Do not invent a value, and do not change Agent on an existing issue. A new value needs the owner of the organization.
