@@ -4,6 +4,10 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Added
+
+- Every BloodApps repository has an `AGENTS.md` that leads other AI models and coding tools to these instructions.
+
 ### Changed
 
 - The part of a project that an issue touches is the multi-select field Area, no longer an `area:` label.
