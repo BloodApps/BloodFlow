@@ -14,6 +14,8 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- The subagent `blood-expert-builder`, which builds experts: it searches skills, checks them, assigns those that fit and writes its own where none does.
+- The skill `blood-skill-vetting` in the new folder `skills/`, installed like the agents.
 - The subagent `blood-discord-expert`, which plans and reviews Discord servers: channels, roles, safety settings, texts and GitHub webhooks.
 - A guide to GitHub Projects in project-manager: the template for new apps, views, workflows, charts and status updates.
 - The subagent `blood-project-manager`, which plans, files and maintains issues and projects. It can use the skills `github-issues` and `github-project-management`.

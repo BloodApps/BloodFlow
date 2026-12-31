@@ -18,6 +18,11 @@ An issue with the status Todo that nothing blocks is free to take. The labels ar
 - Keep the default in the index table and `active` in `config.json` the same.
 - A setting in `config.json` needs an entry under both `defaults` and `options`, and the text has to say what it does.
 
+## Writing experts and skills
+
+- An expert is `agents/blood-<job>-expert.md`, a skill of our own `skills/blood-<topic>/SKILL.md`. The subagent `blood-expert-builder` writes both.
+- Check a third-party skill with [blood-skill-vetting](skills/blood-skill-vetting/SKILL.md) before anyone uses it. A skill of our own names what it drew on, under "Sources".
+
 ## Checks
 
 Before you open a pull request, run the check from the repository root. It needs Python 3 and nothing else.
