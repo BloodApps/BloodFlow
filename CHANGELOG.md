@@ -6,6 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- For programming tasks Grok 4.7 is the default. Claude Opus 5.6 is also strong at programming. Issue model fields take this recommendation into account.
 - Issue status is updated at each step of the work: Backlog to Todo when the issue is accepted, Todo to In progress when work starts, In progress to In review, and In review to Done.
 - If no fitting label exists for an issue, the agent creates the label and sets it. This applies to all agents and all repos. A fitting existing label is still taken first.
 - When the Model field names a model that is unavailable (quota exhausted or not accessible), the agent falls back to the closest available model in capability and says which one, instead of failing.

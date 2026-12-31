@@ -67,6 +67,8 @@ Allowed values:
 
 A subtask takes over the priority of its main issue. Model and Model effort stay empty only when Agent is `Human`. Fable is an allowed Model value on the field; the tables in project-workflow use haiku, sonnet and opus.
 
+For programming tasks Grok 4.7 is the default. Claude Opus 5.6 is also strong at programming. Issue model fields should take this recommendation into account. The Model field keeps the allowed values Haiku, Sonnet, Opus and Fable. Opus on that field names Claude Opus 5.6. Grok 4.7 is not a Model field option; when Grok 4.7 runs the programming work, set Model to Opus so the field still records a model that is strong at programming.
+
 Area `Instructions` is a valid GitHub Area value. Use it when the issue is about the working instructions, agent files (`agents/`), BloodApps skills, or `AGENTS.md`: the texts that tell agents how to work. Combine it with other Area values when the same issue also touches those parts. Do not use `Instructions` for an app's own README or help texts; those take the Area of the app, with a topic label such as `documentation`.
 
 Load only the field names and values the current task needs. Do not load the whole field catalogue, the API file or other sections unless the task uses them.
