@@ -2,6 +2,8 @@
 
 One row per instruction. Paths are `<name>/INSTRUCTIONS.md` and `<name>/config.json` in this folder. "Default" mirrors `active` in the instruction's `config.json`; a project can override it.
 
+Load only what the current task needs: the matching instruction rows, their fields and rules, and the documentation they point to. Do not load every instruction, every field list or every extra file at once. Read a section of an instruction only when that section applies.
+
 | Name | Default | Use when | Labels |
 |---|---|---|---|
 | project-workflow | on | any task that creates or changes something: issues, threads, subagents, completion | workflow, planning, issues, threads, subagents |

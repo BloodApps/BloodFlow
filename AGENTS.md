@@ -10,6 +10,10 @@ Questions that change nothing need none of this.
 2. For each instruction that is on and matches your task, read `instructions/<name>/INSTRUCTIONS.md` and `config.json`. `.claude/instructions.json` in this repository, if present, overrides the defaults.
 3. Read `README.md` and `CONTRIBUTING.md` of this repository, if present. They name the checks to run.
 
+## Load only what the task needs
+
+Load only the fields, rules and documentation that apply to the current task. Do not load everything at once. Read a section only when that section is needed. The instruction index is enough to choose what to read next; the text of an instruction, a field list or an extra file is loaded only when it matches.
+
 ## Outside Claude Code
 
 - Where the instructions say "Claude", they mean you.

@@ -1,6 +1,6 @@
 # Instructions
 
-Instructions for Claude Code. They work in every project; what only holds for BloodApps says so. Each one has its own folder with `INSTRUCTIONS.md` (header and text) and `config.json` (defaults and allowed options). Examples and other material go in the same folder.
+Instructions for coding agents (Cursor, Claude, and future agents). They work in every project; what only holds for BloodApps says so. Each one has its own folder with `INSTRUCTIONS.md` (header and text) and `config.json` (defaults and allowed options). Examples and other material go in the same folder. Claude Code installs them as below; Cursor and other agents follow them through `AGENTS.md`.
 
 - `INDEX.md`: all instructions with default state, use and labels
 - `CLAUDE.template.md`: the `CLAUDE.md` that loads the index
@@ -8,7 +8,7 @@ Instructions for Claude Code. They work in every project; what only holds for Bl
 - `../skills/`: BloodApps' own skills, one folder each
 - `<name>/`: one instruction. The index says which ones are on by default.
 
-Only the index is in context. An instruction's text is read when it is active and matches the task.
+Only the index is in context. An instruction's text is read when it is active and matches the task. Load only the fields, rules and documentation that apply; read a section only when it is needed.
 
 ## Skills
 
@@ -32,7 +32,7 @@ BloodApps' own skills are in [`skills/`](../skills/):
 
 - `blood-skill-vetting`: how a third-party skill is checked before it is used, for `blood-expert-builder` and for everyone who adds a skill.
 
-A skill is text that Claude follows, so check a new or updated one with `blood-skill-vetting` before you use it.
+A skill is text that the agent follows, so check a new or updated one with `blood-skill-vetting` before you use it.
 
 ## Install by prompt
 
