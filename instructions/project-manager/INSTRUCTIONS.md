@@ -39,6 +39,7 @@ Fill every field that applies when you file the issue. A field that does not app
 
 | Field | Value | Set on |
 |---|---|---|
+| Area | The parts of the project it touches, one or several | all types |
 | Priority | Urgent: work stops for it. High: next. Medium: normal. Low: when there is time | all types |
 | Effort | How much work it is: Low, Medium, High | all but ideas |
 | Level | Small, Medium, Large or Critical, from project-workflow | main issues |
@@ -74,7 +75,7 @@ Use GitHub's own issue status, not the open or closed state alone.
 
 ### Labels
 
-Labels are for what has no place of its own: the area, the platform, topics such as security, and `good first issue` or `help wanted`. Take them from `.github/labels.yml`. Type, priority, status and dependencies are never labels.
+Labels are for what has no place of its own: the platform, topics such as security, and `good first issue` or `help wanted`. Take them from `.github/labels.yml`. Type, area, priority, status and dependencies are never labels.
 
 ## BloodApps projects
 
