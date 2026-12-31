@@ -14,6 +14,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- The subagents `blood-android-expert`, `blood-ios-expert`, `blood-macos-expert`, `blood-windows-expert` and `blood-linux-expert` for each platform's system code, builds, tests and security. project-workflow sends that work to them.
 - The subagent `blood-expert-builder`, which builds experts: it searches skills, checks them, assigns those that fit and writes its own where none does.
 - The skill `blood-skill-vetting` in the new folder `skills/`, installed like the agents.
 - The subagent `blood-discord-expert`, which plans and reviews Discord servers: channels, roles, safety settings, texts and GitHub webhooks.

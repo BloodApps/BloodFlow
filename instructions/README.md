@@ -12,7 +12,7 @@ Only the index is in context. An instruction's text is read when it is active an
 
 ## Skills
 
-The subagents `blood-ui-expert`, `blood-3d-expert` and `blood-project-manager` use skills that are not part of this repository:
+The subagents `blood-ui-expert`, `blood-3d-expert`, `blood-project-manager`, `blood-android-expert` and `blood-ios-expert` use skills that are not part of this repository:
 
 - `ui-animation` from [mblode/agent-skills](https://github.com/mblode/agent-skills): `npx skills add https://github.com/mblode/agent-skills --skill ui-animation -g -a claude-code` installs it for all projects. Without `-g` it goes into the current project.
 - `ui-ux-pro-max` from [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): `npx skills add https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code`. It needs Python 3. Install only this skill: the project's own installer adds further ones that call paid services.
@@ -20,6 +20,10 @@ The subagents `blood-ui-expert`, `blood-3d-expert` and `blood-project-manager` u
 - `3dviz-pro-max` from [viettranx/3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max), for `blood-3d-expert`: `npx skills add https://github.com/viettranx/3dviz-pro-max --skill 3dviz-pro-max -g -a claude-code`. It needs Python 3, and Node for its web scenes.
 - `github-issues` from [github/awesome-copilot](https://github.com/github/awesome-copilot), for `blood-project-manager`: `npx skills add https://github.com/github/awesome-copilot --skill github-issues -g -a claude-code`
 - `github-project-management` from [ruvnet/ruflo](https://github.com/ruvnet/ruflo), for `blood-project-manager`: `npx skills add https://github.com/ruvnet/ruflo --skill github-project-management -g -a claude-code`. The agent takes only its planning ideas. Its commands run the packages `ruv-swarm` and `claude-flow`, which BloodApps does not use.
+- `android-jni-security` from [android/skills](https://github.com/android/skills), for `blood-android-expert` (checked at `c3391a1`): `npx skills add android/skills@c3391a1fd07434c7d4e4b34838cbca26e5f569d0 --skill android-jni-security -g -a claude-code`
+- `android-intent-security` from [android/skills](https://github.com/android/skills), for `blood-android-expert` (checked at `c3391a1`): `npx skills add android/skills@c3391a1fd07434c7d4e4b34838cbca26e5f569d0 --skill android-intent-security -g -a claude-code`
+- `android-permissions-security` from [android/skills](https://github.com/android/skills), for `blood-android-expert` (checked at `c3391a1`): `npx skills add android/skills@c3391a1fd07434c7d4e4b34838cbca26e5f569d0 --skill android-permissions-security -g -a claude-code`
+- `ios-simulator` from [dpearson2699/swift-ios-skills](https://github.com/dpearson2699/swift-ios-skills), for `blood-ios-expert` (checked at `0f7263c`): `npx skills add dpearson2699/swift-ios-skills@0f7263c13e8617e9d07bb63887c214120320e8d4 --skill ios-simulator -g -a claude-code`. Its license, PolyForm Perimeter, forbids offering a competing product with it, so copy no text from it into this repository.
 - `frontend-design`: a plugin for Claude Code, installed with `/plugin install frontend-design@claude-plugins-official`.
 
 `blood-expert-builder` and the check of skills use `writing-for-agents` from [mattpocock/skills](https://github.com/mattpocock/skills) (checked at `558baad`): `npx skills add mattpocock/skills@558baad362af1352fb24c7998d758ba15ed8d581 --skill writing-for-agents -g -a claude-code`. For a skill of its own, the builder also uses `skill-creator` or `writing-skills`, from the plugins `/plugin install skill-creator@claude-plugins-official` and `/plugin install superpowers@claude-plugins-official`.

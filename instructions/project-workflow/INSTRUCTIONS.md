@@ -53,6 +53,7 @@ A thread never runs on opus or a stronger model unless I ask for it in a message
 | UI expert | design, build or review interfaces and animations | sonnet | medium |
 | 3D expert | design, build or review 3D scenes, models and animations | sonnet | high |
 | Expert builder | build or change an expert subagent, find and check skills | sonnet | high |
+| Platform expert | design, build or review system code for Android, iOS, macOS, Windows or Linux | sonnet | high |
 | Reviewer | test against "Done when" | opus | high |
 
 Add a searcher when there are large amounts of files or logs to go through. Add a documenter when a Medium, Large or Critical task adds or changes public code. It starts after the implementers and before the reviewer. For Blood code, use the subagent `blood-documenter`, if installed.
@@ -60,6 +61,8 @@ Add a searcher when there are large amounts of files or logs to go through. Add 
 When a task changes or reviews what people see or touch, such as layout, components, animations or gestures, give that subtask to a UI expert: the subagent `blood-ui-expert`, if installed. It takes the place of an implementer for that part. The reviewer stays a separate subagent. A Small task stays with the thread, which then loads the UI skills itself (those that `blood-ui-expert` names).
 
 3D work goes to the subagent `blood-3d-expert`, if installed, instead of the UI expert. In a Small task the thread does it itself and follows the `3d` instruction, if active.
+
+When a task changes or reviews what meets one system, such as its interfaces, build, packaging, signing, tests or security, give that subtask to a platform expert: the subagent `blood-android-expert`, `blood-ios-expert`, `blood-macos-expert`, `blood-windows-expert` or `blood-linux-expert`, if installed, one for each system the task touches. It takes the place of an implementer for that part. Interfaces and animations stay with the UI expert, and the reviewer stays a separate subagent. A Small task stays with the thread, which then loads the skills that the expert names.
 
 A new or changed expert subagent, and the search for skills or the check of one before it is adopted, go to the subagent `blood-expert-builder`, if installed. The thread asks me before it installs what the builder names, and tries a new expert on one task before it is called done.
 

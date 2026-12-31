@@ -56,6 +56,10 @@
         "model": "sonnet",
         "effort": "high"
       },
+      "platformExpert": {
+        "model": "sonnet",
+        "effort": "high"
+      },
       "expertBuilder": {
         "model": "sonnet",
         "effort": "high"
