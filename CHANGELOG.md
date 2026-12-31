@@ -6,6 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- If no fitting label exists for an issue, the agent creates the label and sets it. This applies to all agents and all repos. A fitting existing label is still taken first.
 - When the Model field names a model that is unavailable (quota exhausted or not accessible), the agent falls back to the closest available model in capability and says which one, instead of failing.
 - Area `Instructions` is defined: use it for working instructions, agent files and skills that tell agents how to work.
 - Agents load only the fields, rules and documentation that apply to the current task. Sections load only when needed.
