@@ -1,6 +1,6 @@
 ---
 name: "bloodapps"
-description: "Rules for every BloodApps app and repository: name, description, prototype, required files, language, security, CI, branch rules, labels. Use when starting an app or repository, or changing one of these."
+description: "Rules for every BloodApps app and repository: name, description, required files, language, security, CI, branch rules, labels. Use when starting an app or repository, or changing one of these."
 argument-hint: "a repository task, e.g. 'set up the repository for a new app'"
 labels: [bloodapps, repository, guidelines, ci, security]
 ---
@@ -26,26 +26,24 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 - Creating a repository, making it public and changing its settings need my OK.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.
 
-## Prototype
+## New apps
 
-An app with a window or a screen is drawn before it is built. Write no code for its interface until I have approved the mockups. An app without an interface, such as a library, needs no prototype.
+A new app follows the `new-app` instruction: plan, prototype and design, Git, build. In BloodApps also:
 
-1. Make the mockups on a Claude design canvas (the artifact type "Design"): one canvas per app, one artboard per screen, with the empty, loading and error states where they matter. Link the screens, so that I can click through them.
-2. Use made-up sample data only.
-3. Give me the link and tell me what I can do there: draw with the pencil, add notes, pin a comment to a spot and change texts myself. A comment reaches you only if I tick "Send to Claude" or write @claude in it.
-4. Before every change, read the canvas again, with my drawings, notes and comments. Keep what I changed.
-5. Repeat until I approve. Note my approval, with its date, in the issues that build the interface.
-
-The prototype is a task of its own, and the tasks that build the interface are blocked by it. Without access to a design canvas, make the mockups as HTML pages or pictures and collect my comments in the chat.
+- The ready themes are those of [BloodTheme](https://github.com/BloodApps/BloodTheme). A component the app needs and BloodTheme lacks is built there, so that other apps can use it. BloodTheme is public: it gets no app data and no names of private projects.
+- The interface speaks at least English and German.
+- The app is written in Blood, so the plan checks what Blood supports on each chosen system.
+- Every app has a repository in the organization and a GitHub project of its own. Its build tasks are issues on that project.
 
 ## Steps for a new repository
 
-1. Settle the name and the description with me.
-2. If the app has a window or a screen, design its prototype, as described above.
-3. Create the repository as private. Set the noreply address for the clone before the first commit.
-4. Add the hooks and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
-5. Check all files and the whole history for private data: `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
-6. After my OK, make it public. Then turn on the ruleset, secret scanning and push protection, set squash merges to use the pull request title, and create the GitHub project for the app from the template, as `github-projects.md` of `project-manager` describes.
+Plan the app and, if it has a window or a screen, get its prototype approved first, as `new-app` describes. Then:
+
+1. Create the repository as private. Set the noreply address for the clone before the first commit.
+2. Add the hooks and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
+3. Create the GitHub project for the app from the template, as `github-projects.md` of `project-manager` describes, and file the build tasks there.
+4. When the app is to become public, which needs my OK: check all files and the whole history for private data with `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
+5. After making it public, turn on the ruleset, secret scanning and push protection, and set squash merges to use the pull request title.
 
 ## Report
 
