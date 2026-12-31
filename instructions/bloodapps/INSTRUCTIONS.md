@@ -21,7 +21,7 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 - Private data never gets into a repository, an issue or a pull request. That includes private repositories, and the names of private projects in public ones.
 - CI runs on every pull request and on `main`, on each system the app supports. It calls the same check script that people run by hand.
 - The main branch has a ruleset: changes only through pull requests, squash merge only, CI must pass, no force-push, no deletion. Copy `.github/rulesets/` from [BloodRunner](https://github.com/BloodApps/BloodRunner) and adjust the names of the checks.
-- Shared files have one original in BloodApps.github.io: the hooks in `.githooks/`, `.github/workflows/private-data.yml` and the shared labels in `.github/labels.yml`. Change them there first, then carry the change over. Keep each repository's own `private-data-allow.txt` and its own labels, and leave out `.githooks/test.sh`. The labels on GitHub have to be changed as well; the file alone does not do that.
+- Shared files have one original in BloodApps.github.io: `AGENTS.md`, the hooks in `.githooks/`, `.github/workflows/private-data.yml` and the shared labels in `.github/labels.yml`. Change them there first, then carry the change over. Keep each repository's own `private-data-allow.txt` and its own labels, and leave out `.githooks/test.sh`. The labels on GitHub have to be changed as well; the file alone does not do that.
 - Issues use GitHub's own types, fields, status and relationships, as `project-manager` describes. Labels only name topics; the area is the field Area.
 - Creating a repository, making it public and changing its settings need my OK.
 - Commits, branches and pull requests follow project-workflow and, if active, the git instruction.
@@ -40,7 +40,7 @@ A new app follows the `new-app` instruction, if active: plan, prototype and desi
 Plan the app and, if it has a window or a screen, get its prototype approved first, as `new-app` describes, if active. Then:
 
 1. Create the repository as private. Set the noreply address for the clone before the first commit.
-2. Add the hooks and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
+2. Add `AGENTS.md` and the hooks, and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
 3. Create the GitHub project for the app from the template, as `github-projects.md` of `project-manager` describes, and file the build tasks there.
 4. When the app is to become public, which needs my OK: check all files and the whole history for private data with `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
 5. After making it public, turn on the ruleset, secret scanning and push protection, and set squash merges to use the pull request title. Then add it to the shared project 1, with its issues and a view, as `github-projects.md` says.
