@@ -100,7 +100,7 @@ Use GitHub's own issue status, not the open or closed state alone.
 
 Labels are required before work starts: at least one topic label must be set. Further topic labels are optional.
 
-Labels are for what has no place of its own: topics such as documentation, security or accessibility, and `good first issue` or `help wanted`. Take them from `.github/labels.yml`. Types are GitHub issue types, not labels. Do not use a Type label group. Do not set `bug`, `enhancement`, `idea` or `question` to record the type. Type, area, priority, status and dependencies are never labels.
+Labels are for what has no place of its own: topics such as documentation, security or accessibility, and `good first issue` or `help wanted`. Take a fitting existing label first, from `.github/labels.yml`. If no fitting label exists for an issue, the agent creates the label and sets it. This applies to all agents and all repos. Types are GitHub issue types, not labels. Do not use a Type label group. Do not set `bug`, `enhancement`, `idea` or `question` to record the type. Type, area, priority, status and dependencies are never labels.
 
 ## BloodApps projects
 
