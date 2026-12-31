@@ -73,6 +73,8 @@ A new or changed expert subagent, and the search for skills or the check of one 
 
 The subagent `blood-discord-expert`, if installed, plans and reviews Discord servers. It has no row in the table above and no Agent field value.
 
+When the Model field names a model that is unavailable (quota exhausted or not accessible), the agent falls back to the closest available model in capability and says which one, instead of failing.
+
 ### Expert roles and the Agent field
 
 An expert is the file `agents/blood-<job>-expert.md`. Its default model and effort are the matching entry under `roles` in `config.json` and the row in the table above. The GitHub field Agent must use a value that exists on the field. Do not invent a value, and do not change Agent on an existing issue. A new value needs the owner of the organization.

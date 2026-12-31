@@ -19,6 +19,7 @@ Load only the fields, rules and documentation that apply to the current task. Do
 - Where the instructions say "Claude", they mean you.
 - Where they need something your tool does not have, such as threads, subagents, skills or a Claude model, do that work yourself, one step after the other. Check the result against "Done when" in a separate pass.
 - Where they wait for the go or the OK of the maintainer, wait too.
+- When the Model field names a model that is unavailable (quota exhausted or not accessible), the agent falls back to the closest available model in capability and says which one, instead of failing.
 
 ## If you cannot read the instructions
 
@@ -29,3 +30,4 @@ Say so, and keep to these rules:
 - If `.githooks/install.sh` exists, run `sh .githooks/install.sh` once after cloning. Never use `--no-verify`.
 - Commit messages and pull request titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 - Changes reach `main` only through a small pull request. A pull request is merged only after the maintainer's OK, even when every check is green. After that OK, the maintainer or you may squash-merge, once CI is green.
+- When the Model field names a model that is unavailable (quota exhausted or not accessible), the agent falls back to the closest available model in capability and says which one, instead of failing.
