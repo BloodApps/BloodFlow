@@ -85,6 +85,13 @@ Use GitHub's own issue status, not the open or closed state alone.
 | In review | Its pull request waits for review or for my OK |
 | Done, Not planned, Duplicate | Closed, with the reason |
 
+Set the status at the moment it changes:
+
+- Backlog to Todo when the issue is accepted: it is clear, and nothing blocks it.
+- Todo to In progress when work starts.
+- In progress to In review when its pull request waits for review or for my OK.
+- In review to Done when the work is finished and the issue is closed.
+
 - A linked pull request moves an issue to In progress (draft) or In review by itself. Everything else you set, at the moment it changes.
 - When an issue closes, look at what it was blocking, and move each issue that is now free from Backlog to Todo.
 - An issue is not free to start because it says Todo: my go is still needed, as project-workflow says.
