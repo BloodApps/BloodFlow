@@ -45,18 +45,20 @@ api -X POST "$R/issues/$N/issue-field-values" --input - <<'JSON'
 JSON
 ```
 
-| Field in BloodApps | ID | Values |
-|---|---|---|
-| Area (one or several) | 52227771 | App, Desktop, CLI, API, Website, Engine, AI models, Instructions, Writer, Audio, 3D, FL Studio, Suno, Data, Theme, Browser, System, Safety, Release, Installer, Tools |
-| Priority | 52123519 | Urgent, High, Medium, Low |
-| Effort | 52123522 | High, Medium, Low |
-| Level | 52194257 | Small, Medium, Large, Critical |
-| Agent | 52194329 | Work thread, Planning thread, Explorer, Planner, Implementer, Reviewer, Blood documenter, UI expert, 3D expert, Searcher, Human |
-| Model | 52194370 | Haiku, Sonnet, Opus, Fable |
-| Model effort | 52194411 | Low, Medium, High |
-| Verification | 52194456 | CI, CI and manual test, Manual test, Read-through |
-| Start date | 52123520 | `YYYY-MM-DD` |
-| Target date | 52123521 | `YYYY-MM-DD` |
+| Field in BloodApps | ID |
+|---|---|
+| Area (one or several) | 52227771 |
+| Priority | 52123519 |
+| Effort | 52123522 |
+| Level | 52194257 |
+| Agent | 52194329 |
+| Model | 52194370 |
+| Model effort | 52194411 |
+| Verification | 52194456 |
+| Start date | 52123520 |
+| Target date | 52123521 |
+
+Allowed values for these fields, including Verification (`CI`, `CI and manual test`, `Manual test`, `Read-through`), are in [INSTRUCTIONS.md](INSTRUCTIONS.md). Start date and Target date take `YYYY-MM-DD`.
 
 With access to the organization, `api orgs/BloodApps/issue-fields` shows the current list.
 

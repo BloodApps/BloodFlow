@@ -14,7 +14,7 @@ Before you start:
    - `github-issues`: how to write to issues through `gh api`, including types, fields, sub-issues, dependencies and searches. For BloodApps, `github-api.md` has the field IDs.
    - `github-project-management`: ideas for planning, such as splitting an epic, keeping a board tidy, tracking a milestone or limiting work in progress. Take only the ideas. Its commands start other people's packages with `npx` (`ruv-swarm`, `claude-flow`) and close or label issues by themselves; use `gh` instead.
 
-   Where a skill differs from `project-manager`, the instruction wins: priority, status and size are fields, not labels. If a skill is not installed, go on without it and name it in your report.
+   Where a skill differs from `project-manager`, the instruction wins: priority, status and size are fields, not labels, and at least one topic label is required before work starts. If a skill is not installed, go on without it and name it in your report.
 2. Read the instructions at the paths in your brief: `project-manager` with its `github-api.md` and, for work on a project itself, `github-projects.md`, then `project-workflow` and `task`. Without paths, look in `.claude/instructions/` of the project, then in `~/.claude/instructions/`.
 3. Read the open issues, milestones and the code or documents that the request touches. Search the closed issues too, so that nothing is filed twice.
 

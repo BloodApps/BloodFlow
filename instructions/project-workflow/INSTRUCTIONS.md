@@ -24,7 +24,7 @@ Applies to every task that creates or changes something. Answer pure questions d
    A new app, or a new part of one that brings new screens or a new platform, is planned and prototyped before its build tasks are filed, as `new-app` says, if active. As planning thread you do that planning yourself.
 3. Classify each task (see below).
 4. Create them:
-   - **With GitHub access:** one main issue per task in the project's repository, and one sub-issue per subtask. Type, fields, status and relationships go into GitHub's own places, as `project-manager` describes; labels only name topics such as the platform or security. If the repository has no issue types or fields, keep the sections "Thread", "Subtasks and delegation" and "Dependencies" in the text.
+   - **With GitHub access:** one main issue per task in the project's repository, and one sub-issue per subtask. Type, fields, status and relationships go into GitHub's own places, as `project-manager` describes; labels name topics such as documentation or security, and at least one topic label is required before work starts. If the repository has no issue types or fields, keep the sections "Thread", "Subtasks and delegation" and "Dependencies" in the text.
    - **In BloodApps repositories:** write issues, pull requests and comments in English, whatever language I write in. Add the main issues to the project of the app, and those of public repositories to the [shared GitHub project](https://github.com/orgs/BloodApps/projects/1) as well. If you cannot reach one, tell me which issues are missing there.
    - **Without GitHub access:** a file `TASKS.md` with the same structure per task. Without file access: a list in the chat.
 5. Keep passwords, keys and personal data out of issues.
@@ -68,6 +68,29 @@ When a task changes or reviews what meets one system, such as its interfaces, bu
 Research on what a new app or a large feature needs, such as comparable apps, libraries, services or platform rules, goes to the subagent `blood-research-expert`, if installed.
 
 A new or changed expert subagent, and the search for skills or the check of one before it is adopted, go to the subagent `blood-expert-builder`, if installed. The thread asks me before it installs what the builder names, and tries a new expert on one task before it is called done.
+
+The subagent `blood-discord-expert`, if installed, plans and reviews Discord servers. It has no row in the table above and no Agent field value.
+
+### Expert roles and the Agent field
+
+An expert is the file `agents/blood-<job>-expert.md`. Its default model and effort are the matching entry under `roles` in `config.json` and the row in the table above. The GitHub field Agent must use a value that exists on the field. Do not invent a value, and do not change Agent on an existing issue. A new value needs the owner of the organization.
+
+| Role | config.json | Agent file | Agent field |
+|---|---|---|---|
+| Searcher | searcher | none | Searcher |
+| Explorer | explorer | none | Explorer |
+| Planner | planner | none | Planner |
+| Implementer (routine or hard) | implementerRoutine, implementerHard | none | Implementer |
+| Research expert | researchExpert | blood-research-expert | none yet |
+| Documenter | documenter | blood-documenter | Blood documenter |
+| UI expert | uiExpert | blood-ui-expert | UI expert |
+| 3D expert | expert3d | blood-3d-expert | 3D expert |
+| Expert builder | expertBuilder | blood-expert-builder | none yet |
+| Platform expert | platformExpert | blood-android-expert, blood-ios-expert, blood-macos-expert, blood-windows-expert, blood-linux-expert | none yet |
+| Reviewer | reviewer | none | Reviewer |
+| Discord expert | none | blood-discord-expert | none yet |
+
+Roles with no Agent field value: Research expert, Platform expert, Expert builder, Discord expert. Until the owner adds a value, file the subtask with the closest existing Agent value (often `Implementer`) and name the expert in the text and under Skills. `blood-project-manager` is a subagent for planning, not an expert role; its Agent value is `Planning thread`.
 
 ### Issue structure
 

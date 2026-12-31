@@ -65,7 +65,7 @@ Take the form of `agents/blood-ui-expert.md`:
 - `instructions/README.md`, section "Skills": each assigned skill with source, checked commit and install command.
 - `README.md`, "What is where", and a line in `CHANGELOG.md`.
 
-Then run `python3 scripts/check_repo.py`. A new value in GitHub's field "Agent" needs the owner of the organization.
+Then run `python3 scripts/check_repo.py`. A new value in GitHub's field "Agent" needs the owner of the organization. Which roles already have an Agent value, and which do not, is in project-workflow.
 
 ## Rules
 

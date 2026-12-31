@@ -10,6 +10,10 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Changed
 
+- Labels are required before work starts: at least one topic label. Allowed values for Area, Priority, Effort, Level, Agent, Model, Model effort and Verification live in the project-manager working instructions, including Verification `CI`, `CI and manual test`, `Manual test` and `Read-through`.
+- Goal is not used as an issue type for now. It may be added later.
+- The README and the install guide speak to Cursor, Claude and future agents, not only to Claude Code.
+- Expert roles are mapped to `config.json`, agent files and the Agent field. Research expert, Platform expert, Expert builder and Discord expert have no Agent field value yet.
 - After the maintainer's OK, the maintainer or the agent may squash-merge a pull request, once CI is green. `CONTRIBUTING.md` and the `AGENTS.md` fallback now say so.
 - Task pull requests are merged only after the maintainer's OK: `autoMerge` of project-workflow is now off by default.
 - The part of a project that an issue touches is the multi-select field Area, no longer an `area:` label.
@@ -19,6 +23,10 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 - Every task ends with a handoff comment in a fixed form that names the checked commit and the next step.
 - Issues whose boundaries overlap run one after the other, and a work thread stays inside its boundaries.
 - Issues follow Epic, Story and Subtask, and use GitHub's own types, fields, status and relationships instead of labels and text sections. project-manager describes how, project-workflow files each subtask as a sub-issue.
+
+### Removed
+
+- The Type label group from `.github/labels.yml`. Types are GitHub issue types, not labels.
 
 ### Added
 

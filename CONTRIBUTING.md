@@ -9,11 +9,11 @@ Thank you for helping. Contributions are released under the [MIT license](LICENS
 3. Change one thing.
 4. Open a pull request against `main` with `Closes #<number>`.
 
-An issue with the status Todo that nothing blocks is free to take. The labels are listed in [.github/labels.yml](.github/labels.yml). All open issues are also in the [BloodApps project](https://github.com/orgs/BloodApps/projects/1).
+An issue with the status Todo that nothing blocks is free to take. The labels are listed in [.github/labels.yml](.github/labels.yml). At least one topic label is required before work starts. All open issues are also in the [BloodApps project](https://github.com/orgs/BloodApps/projects/1).
 
 ## Writing instructions
 
-- Write in English, short, and addressed to Claude. Keep the text useful in every project; what only holds for BloodApps says so.
+- Write in English, short, and addressed to the agent. Keep the text useful in every project; what only holds for BloodApps says so.
 - To add an instruction, follow the steps at the end of [instructions/INDEX.md](instructions/INDEX.md).
 - Keep the default in the index table and `active` in `config.json` the same.
 - A setting in `config.json` needs an entry under both `defaults` and `options`, and the text has to say what it does.
@@ -56,6 +56,6 @@ Never commit private data: names of people, mail addresses, keys, names of devic
 - One topic per pull request. Link the issue with `Closes #<number>`.
 - The title has the format of a commit message, because it becomes the commit message on `main`.
 - Say what changed, why and how you checked it.
-- A change in how Claude works adds a line to [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, which follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+- A change in how agents work adds a line to [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, which follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 A pull request is merged only after the maintainer's OK, even when every check is green. After that OK, the maintainer or the agent may squash-merge, once CI is green.
