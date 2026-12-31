@@ -160,7 +160,7 @@ Every issue is understandable without the previous chat.
 - Tick off the fulfilled criteria and close the work with the handoff comment below on the issue. Write it so that someone who has not seen the thread can carry on. A thread that stops before it is finished writes it too, names its branch, and sets the issue to Todo, or to Backlog if something blocks it. If unmerged work is left on the branch, it says so under Open, so that I can decide whether others may use these files.
 - With GitHub: open a pull request with `Closes #<no.>`, and merge it only after I approve, as a squash merge and only when CI is green. If `autoMerge` is true, merge it without asking me. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it.
 - If users notice the change, the pull request adds a line to the changelog, if the project has one.
-- Close the subtasks before the main issue. Then set each issue that waited only for this one from Backlog to Todo.
+- While the pull request waits for my approval, the main issue stays open with the status In review. After the merge, close the subtasks before the main issue, then set each issue that waited only for this one from Backlog to Todo.
 - Without GitHub: update the entry in `TASKS.md` and put the handoff there. Without git, name the files checked instead of a commit.
 - If a criterion is not met, the task stays open.
 
