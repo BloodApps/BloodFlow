@@ -5,6 +5,7 @@ Instructions for Claude Code. They work in every project; what only holds for Bl
 - `INDEX.md`: all instructions with default state, use and labels
 - `CLAUDE.template.md`: the `CLAUDE.md` that loads the index
 - `../agents/`: subagents that work by these instructions, one file each
+- `../skills/`: BloodApps' own skills, one folder each
 - `<name>/`: one instruction. The index says which ones are on by default.
 
 Only the index is in context. An instruction's text is read when it is active and matches the task.
@@ -21,7 +22,13 @@ The subagents `blood-ui-expert`, `blood-3d-expert` and `blood-project-manager` u
 - `github-project-management` from [ruvnet/ruflo](https://github.com/ruvnet/ruflo), for `blood-project-manager`: `npx skills add https://github.com/ruvnet/ruflo --skill github-project-management -g -a claude-code`. The agent takes only its planning ideas. Its commands run the packages `ruv-swarm` and `claude-flow`, which BloodApps does not use.
 - `frontend-design`: a plugin for Claude Code, installed with `/plugin install frontend-design@claude-plugins-official`.
 
-A skill is text that Claude follows, so read a new or updated one before you use it.
+`blood-expert-builder` and the check of skills use `writing-for-agents` from [mattpocock/skills](https://github.com/mattpocock/skills) (checked at `558baad`): `npx skills add mattpocock/skills@558baad362af1352fb24c7998d758ba15ed8d581 --skill writing-for-agents -g -a claude-code`. For a skill of its own, the builder also uses `skill-creator` or `writing-skills`, from the plugins `/plugin install skill-creator@claude-plugins-official` and `/plugin install superpowers@claude-plugins-official`.
+
+BloodApps' own skills are in [`skills/`](../skills/):
+
+- `blood-skill-vetting`: how a third-party skill is checked before it is used, for `blood-expert-builder` and for everyone who adds a skill.
+
+A skill is text that Claude follows, so check a new or updated one with `blood-skill-vetting` before you use it.
 
 ## Install by prompt
 
@@ -31,7 +38,7 @@ For all projects on this machine:
 
 ```text
 Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) for all my projects.
-Clone the repository into a temporary folder and copy instructions/ to ~/.claude/instructions/ and the files in agents/ to ~/.claude/agents/.
+Clone the repository into a temporary folder and copy instructions/ to ~/.claude/instructions/, the files in agents/ to ~/.claude/agents/ and the folders in skills/ to ~/.claude/skills/.
 Install the skills listed under "Skills" in instructions/README.md, and show me each before you install it.
 If ~/.claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
 Where an existing file differs, show me the difference and ask before replacing it.
@@ -42,7 +49,7 @@ For the current project only (also for cloud and teams):
 
 ```text
 Install or update the instructions from https://github.com/BloodApps/BloodFlow (folder instructions/) in this project.
-Clone the repository into a temporary folder and copy instructions/ to .claude/instructions/ and the files in agents/ to .claude/agents/.
+Clone the repository into a temporary folder and copy instructions/ to .claude/instructions/, the files in agents/ to .claude/agents/ and the folders in skills/ to .claude/skills/.
 Install the skills listed under "Skills" in instructions/README.md into this project, and show me each before you install it.
 If .claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
 Where an existing file differs, show me the difference and ask before replacing it.
@@ -54,8 +61,9 @@ Afterwards check that every @ reference in .claude/CLAUDE.md points to an existi
 Fresh installs only: existing files are kept, so use the prompt above to update. Run in the root of this repository.
 
 ```bash
-mkdir -p ~/.claude/agents
+mkdir -p ~/.claude/agents ~/.claude/skills
 cp -rn instructions ~/.claude/
+cp -rn skills/* ~/.claude/skills/
 cp -n agents/*.md ~/.claude/agents/
 cp -n instructions/CLAUDE.template.md ~/.claude/CLAUDE.md
 ```
@@ -63,8 +71,9 @@ cp -n instructions/CLAUDE.template.md ~/.claude/CLAUDE.md
 Into a single project, with `BLOODFLOW` set to the path of this repository. Commit `.claude/` afterwards.
 
 ```bash
-mkdir -p .claude/agents
+mkdir -p .claude/agents .claude/skills
 cp -rn "$BLOODFLOW/instructions" .claude/
+cp -rn "$BLOODFLOW"/skills/* .claude/skills/
 cp -n "$BLOODFLOW"/agents/*.md .claude/agents/
 cp -n "$BLOODFLOW/instructions/CLAUDE.template.md" .claude/CLAUDE.md
 ```
