@@ -73,7 +73,7 @@
         "effort": "high"
       }
     },
-    "autoMerge": true
+    "autoMerge": false
   },
   "options": {
     "active": {
