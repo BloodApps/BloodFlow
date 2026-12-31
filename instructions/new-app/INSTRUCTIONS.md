@@ -15,7 +15,9 @@ For a new app, and for a new part of one that brings new screens or a new platfo
 - Write no code of the app before phase 4. A small experiment that answers a question of the plan is fine, and you throw it away.
 - An open question is written down as open. The plan is not finished while one of them could change what gets built.
 - The plan of a small app is short, but it answers every point.
-- In BloodApps, `bloodapps` adds its own rules to these phases.
+- Phases 1 to 3 are planning, and the planning thread of project-workflow does them itself. It may start the research expert and the UI expert for them without a further go. Build tasks are filed in phase 3, not before.
+- A new app has no repository yet, so phases 1 and 2 need no issues. An app that has one gets an issue for the plan and the prototype, and the build tasks are blocked by it.
+- In BloodApps, `bloodapps` adds its own rules to these phases, if active.
 
 ## 1. Plan
 
@@ -44,7 +46,7 @@ Always settle which kind of app it is, and for which systems and devices. Do not
 | Desktop | Windows, macOS, Linux (which distributions) |
 | Mobile | Android only or iOS too; phone, tablet or both |
 
-For each chosen system, say the oldest version, how the app reaches people (store, download), and whether we can build and test it. Building for iOS and macOS needs an Apple computer. List the features that differ between systems or are left out on one. Where a system raises doubts, ask its platform expert, if installed, such as `blood-android-expert`.
+For each chosen system, say the oldest version, how the app reaches people (store, download), and whether we can build and test it. Building for iOS and macOS needs an Apple computer. List the features that differ between systems or are left out on one; the app hides them there. Where a system raises doubts, ask its platform expert, if installed, such as `blood-android-expert`.
 
 **Approval:** I approve the plan.
 
@@ -53,21 +55,21 @@ For each chosen system, say the oldest version, how the app reaches people (stor
 An app with a window or a screen is drawn before it is built. An app without an interface, such as a library, skips this phase.
 
 1. Ask me about the design: one of the ready themes, or a design system of its own with colours, type, spacing, components and their states, in dark and light.
-2. Make the mockups in Canva, until BloodStudio can do it. One design per app, one page per screen, with the empty, loading and error states where they matter. A phone and a desktop get layouts of their own. Link the screens, so that I can click through them.
+2. Make the mockups in Canva, until BloodStudio can do it. One design per app, one page per screen, with the empty, loading and error states where they matter. A phone and a desktop get layouts of their own. Link the screens so that I can click through them; where you cannot set a link, name the target on the button.
 3. Use made-up sample data only.
-4. Give me the link and tell me what I can do there: change texts, draw, and pin comments to a spot. Canva does not tell you about them, so ask me to say in the chat when I am done.
-5. Before every change, read the design and its comments again. Keep what I changed.
+4. Give me the link and tell me what I can do there: change texts, draw and comment. Ask me to name the screen in each comment and to say in the chat when I am done, because you are not told about comments.
+5. Before every change, read the comments with their replies and look at a picture of every page, where my drawings show. Keep what I changed.
 6. Repeat until I approve.
 
-Give design work to the subagent `blood-ui-expert`, if installed. Without Canva, use a Claude design canvas, else HTML pages or pictures, and collect my comments in the chat.
+For the design itself, ask the subagent `blood-ui-expert`, if installed, for a design brief and a review of pictures of the pages. The thread works in Canva, because the expert has no access to it. Without Canva, use a Claude design canvas, else HTML pages or pictures, and collect my comments in the chat.
 
-**Approval:** I approve the screens and the design. Note it, with its date, in the issues that build the interface.
+**Approval:** I approve the screens and the design. Note it with its date: the tasks that build the interface name the approved screens and that date.
 
 ## 3. Git, issues and project
 
 1. Put the app under Git, on GitHub if possible, because of its issues and projects. Without GitHub, tasks go to `TASKS.md`, as project-workflow says.
 2. Add the approved plan to the repository as `docs/PLAN.md`, with pictures of the approved screens. No private data, and no edit link of a design.
-3. File the build tasks as project-workflow and `project-manager` say, and put them on the project board. Each names its systems. Tasks for the interface are blocked by the prototype.
+3. File the build tasks as project-workflow and `project-manager` say, and put them on the project board. Each names its systems.
 
 **Approval:** I have seen the tasks and give the go.
 

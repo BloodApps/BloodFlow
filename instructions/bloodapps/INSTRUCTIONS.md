@@ -28,22 +28,22 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 
 ## New apps
 
-A new app follows the `new-app` instruction: plan, prototype and design, Git, build. In BloodApps also:
+A new app follows the `new-app` instruction, if active: plan, prototype and design, Git, build. In BloodApps also:
 
 - The ready themes are those of [BloodTheme](https://github.com/BloodApps/BloodTheme). A component the app needs and BloodTheme lacks is built there, so that other apps can use it. BloodTheme is public: it gets no app data and no names of private projects.
 - The interface speaks at least English and German.
-- The app is written in Blood, so the plan checks what Blood supports on each chosen system.
-- Every app has a repository in the organization and a GitHub project of its own. Its build tasks are issues on that project.
+- The plan checks what Blood supports on each chosen system.
+- GitHub is not optional here: phase 3 is the steps below.
 
 ## Steps for a new repository
 
-Plan the app and, if it has a window or a screen, get its prototype approved first, as `new-app` describes. Then:
+Plan the app and, if it has a window or a screen, get its prototype approved first, as `new-app` describes, if active. Then:
 
 1. Create the repository as private. Set the noreply address for the clone before the first commit.
 2. Add the hooks and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
 3. Create the GitHub project for the app from the template, as `github-projects.md` of `project-manager` describes, and file the build tasks there.
 4. When the app is to become public, which needs my OK: check all files and the whole history for private data with `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
-5. After making it public, turn on the ruleset, secret scanning and push protection, and set squash merges to use the pull request title.
+5. After making it public, turn on the ruleset, secret scanning and push protection, and set squash merges to use the pull request title. Then add it to the shared project 1, with its issues and a view, as `github-projects.md` says.
 
 ## Report
 
