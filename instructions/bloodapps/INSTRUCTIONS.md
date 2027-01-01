@@ -39,8 +39,8 @@ A new app follows the `new-app` instruction, if active: plan, prototype and desi
 
 Plan the app and, if it has a window or a screen, get its prototype approved first, as `new-app` describes, if active. Then:
 
-1. Create the repository as private. Set the noreply address for the clone before the first commit.
-2. Add `AGENTS.md` and the hooks, and run `sh .githooks/install.sh` before the first push. Then add the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
+1. Create the repository as private, for an app with a window from [BloodTemplate](https://github.com/BloodApps/BloodTemplate), as the skill `blood-app` describes. Set the noreply address for the clone before the first commit.
+2. Run `sh .githooks/install.sh` before the first push. Without the template, add `AGENTS.md` and the hooks first, then the other files that the guidelines require, the labels, the check script and the CI workflow, in small pull requests.
 3. Create the GitHub project for the app from the template, as `github-projects.md` of `project-manager` describes, and file the build tasks there.
 4. When the app is to become public, which needs my OK: check all files and the whole history for private data with `.githooks/pre-push --all` and `.githooks/pre-push --range 0 HEAD`, then read them yourself, because the hook cannot recognize names.
 5. After making it public, turn on the ruleset, secret scanning and push protection, and set squash merges to use the pull request title. Then add it to the shared project 1, with its issues and a view, as `github-projects.md` says.

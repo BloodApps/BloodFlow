@@ -6,6 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- The skill `blood-app` for starting a new app from BloodTemplate; `bloodapps` names the template.
 - The skills `blood-code` (traps, checks and where to look in Blood) and `blood-ui` (BloodTheme's controls, UI traps and tests).
 - The subagent `blood-animotion-expert` (Animotion) for work where the movement is the point, such as mascots, logo animations, videos and scroll-driven motion. It uses the GSAP skills on websites.
 - For programming tasks Grok 4.7 is the default. Claude Opus 5.6 is also strong at programming. Issue model fields take this recommendation into account.
