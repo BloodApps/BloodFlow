@@ -55,6 +55,7 @@ A thread never runs on opus or a stronger model unless I ask for it in a message
 | Documenter | document new or changed public code | sonnet | medium |
 | UI expert | design, build or review interfaces and animations | sonnet | medium |
 | 3D expert | design, build or review 3D scenes, models and animations | sonnet | high |
+| Animotion expert | design, build or review animation where movement is the point | sonnet | high |
 | Expert builder | build or change an expert subagent, find and check skills | sonnet | high |
 | Platform expert | design, build or review system code for Android, iOS, macOS, Windows or Linux | sonnet | high |
 | Reviewer | test against "Done when" | opus | high |
@@ -62,6 +63,8 @@ A thread never runs on opus or a stronger model unless I ask for it in a message
 Add a searcher when there are large amounts of files or logs to go through. Add a documenter when a Medium, Large or Critical task adds or changes public code. It starts after the implementers and before the reviewer. For Blood code, use the subagent `blood-documenter`, if installed.
 
 When a task changes or reviews what people see or touch, such as layout, components, animations or gestures, give that subtask to a UI expert: the subagent `blood-ui-expert`, if installed. It takes the place of an implementer for that part. The reviewer stays a separate subagent. A Small task stays with the thread, which then loads the UI skills itself (those that `blood-ui-expert` names).
+
+Animation where the movement is the point, such as a mascot or character, a logo animation, a video or scroll-driven motion, goes to the subagent `blood-animotion-expert`, if installed, instead of the UI expert. Ordinary transitions and states stay with the UI expert. In a Small task the thread does it itself and loads what `blood-animotion-expert` names.
 
 3D work goes to the subagent `blood-3d-expert`, if installed, instead of the UI expert. In a Small task the thread does it itself and follows the `3d` instruction, if active.
 
@@ -91,12 +94,13 @@ An expert is the file `agents/blood-<job>-expert.md`. Its default model and effo
 | Documenter | documenter | blood-documenter | Blood documenter |
 | UI expert | uiExpert | blood-ui-expert | UI expert |
 | 3D expert | expert3d | blood-3d-expert | 3D expert |
+| Animotion expert | animotionExpert | blood-animotion-expert | none yet |
 | Expert builder | expertBuilder | blood-expert-builder | none yet |
 | Platform expert | platformExpert | blood-android-expert, blood-ios-expert, blood-macos-expert, blood-windows-expert, blood-linux-expert | none yet |
 | Reviewer | reviewer | none | Reviewer |
 | Discord expert | none | blood-discord-expert | none yet |
 
-Roles with no Agent field value: Research expert, Platform expert, Expert builder, Discord expert. Until the owner adds a value, file the subtask with the closest existing Agent value (often `Implementer`) and name the expert in the text and under Skills. `blood-project-manager` is a subagent for planning, not an expert role; its Agent value is `Planning thread`.
+Roles with no Agent field value: Research expert, Platform expert, Expert builder, Discord expert, Animotion expert. Until the owner adds a value, file the subtask with the closest existing Agent value (often `Implementer`) and name the expert in the text and under Skills. `blood-project-manager` is a subagent for planning, not an expert role; its Agent value is `Planning thread`.
 
 ### Issue structure
 

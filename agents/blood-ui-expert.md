@@ -1,6 +1,6 @@
 ---
 name: blood-ui-expert
-description: Designs, builds and reviews user interfaces in Blood, including motion and animation. Use for work on what people see or touch in an app or website, such as layout, components, states, transitions, gestures or a UI review. Give it the screens or files, the task, and the paths of the instructions.
+description: Designs, builds and reviews user interfaces in Blood, including motion and animation. Use for work on what people see or touch in an app or website, such as layout, components, states, transitions, gestures or a UI review. Movement that is itself the point, such as a mascot or a video, goes to blood-animotion-expert. Give it the screens or files, the task, and the paths of the instructions.
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill
 model: sonnet
 effort: medium

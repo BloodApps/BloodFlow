@@ -60,6 +60,10 @@
         "model": "sonnet",
         "effort": "high"
       },
+      "animotionExpert": {
+        "model": "sonnet",
+        "effort": "high"
+      },
       "platformExpert": {
         "model": "sonnet",
         "effort": "high"
