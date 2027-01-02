@@ -26,7 +26,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 - After the maintainer's OK, the maintainer or the agent may squash-merge a pull request, once CI is green. `CONTRIBUTING.md` and the `AGENTS.md` fallback now say so.
 - Task pull requests are merged only after the maintainer's OK: `autoMerge` of project-workflow is now off by default.
 - The part of a project that an issue touches is the multi-select field Area, no longer an `area:` label.
-- Prototypes are made in Canva until BloodStudio can make them.
+- Every design and prototype is a clickable HTML page that marks can be set on, with a checklist of the points to check. This replaces Canva.
 - A new app with an interface starts with a prototype: mockups to draw on and comment, built only after approval.
 - project-manager compares the board with reality before it plans or reports.
 - Every task ends with a handoff comment in a fixed form that names the checked commit and the next step.

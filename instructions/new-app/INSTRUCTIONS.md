@@ -55,13 +55,24 @@ For each chosen system, say the oldest version, how the app reaches people (stor
 An app with a window or a screen is drawn before it is built. An app without an interface, such as a library, skips this phase.
 
 1. Ask me about the design: one of the ready themes, or a design system of its own with colours, type, spacing, components and their states, in dark and light.
-2. Make the mockups in Canva, until BloodStudio can do it. One design per app, one page per screen, with the empty, loading and error states where they matter. A phone and a desktop get layouts of their own. Link the screens so that I can click through them; where you cannot set a link, name the target on the button.
-3. Use made-up sample data only.
-4. Give me the link and tell me what I can do there: change texts, draw and comment. Ask me to name the screen in each comment and to say in the chat when I am done, because you are not told about comments.
-5. Before every change, read the comments with their replies and look at a picture of every page, where my drawings show. Keep what I changed.
+2. Draw it as a design page (below). This is the standard for every design and prototype, also for a change to an app that already exists.
+3. Give me the link or the file and tell me what I can do there: try it out, mark spots, tick off points and comment.
+4. Wait until I say that I am done. Only then work my marks and comments into the design.
+5. Before every change, read all marks and comments. Keep what I changed.
 6. Repeat until I approve.
 
-For the design itself, ask the subagent `blood-ui-expert`, if installed, for a design brief and a review of pictures of the pages. The thread works in Canva, because the expert has no access to it. Without Canva, use a Claude design canvas, else HTML pages or pictures, and collect my comments in the chat.
+### The design page
+
+One clickable HTML page per app that I can try out like the app.
+
+- **Try out:** the screens respond to clicks, with the empty, loading and error states where they matter. A phone and a desktop get layouts of their own.
+- **No real services:** AI, accounts and other services are simulated, and all data is made up.
+- **Mark:** a button "Mark" lets me click any spot and write a note there.
+- **Checklist:** a list beside the design names every point to check, each with a checkbox, a counter or progress bar and a switch that hides what is done. A click on a point jumps to its spot.
+- **Each point** opens and says how it is today, what is new and what to try, with an example before and after where something changes, and a comment field that saves by itself.
+- **Reading back:** marks, ticks and comments are stored where you can read them yourself, such as a published page with a database. Where that is not possible, the page has a button that copies them for the chat.
+
+Build it with the subagent `blood-ui-expert`, if installed, and with `blood-animotion-expert` where movement matters. Where a ready theme of the app exists, the page uses it.
 
 **Approval:** I approve the screens and the design. Note it with its date: the tasks that build the interface name the approved screens and that date.
 
