@@ -15,6 +15,10 @@ Load only the parts of these instructions that the current task needs. Do not lo
 
 The diagrams in [workflow.md](workflow.md) are the template of a run. Read them when you are unsure what comes next; where this text differs, this text wins.
 
+## Talking to me
+
+Where there is a coordinator, I should hardly ever have to talk to a worker: I talk to the coordinator. Workers send it their questions, results and requests for approval, and it brings me my answers back to them.
+
 ## 0. Determine your role
 
 - With a coordinator that only takes requests and talks to me, it hands planning to a worker, and that worker is the planning thread.

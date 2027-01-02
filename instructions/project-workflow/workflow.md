@@ -2,7 +2,7 @@
 
 The template of a run, drawn from `project-workflow` and `new-app`. Where the text of an instruction differs, the text wins.
 
-The coordinator is the chat that takes requests and talks to the user, a worker is a thread, a subagent does one subtask. Without a coordinator, one agent does both jobs.
+The coordinator is the chat that takes requests and talks to the user, a worker is a thread, a subagent does one subtask. Without a coordinator, one agent does both jobs. Basic rule: the user hardly ever has to talk to a worker, only to the coordinator.
 
 Colours: violet user, blue coordinator, orange worker, teal subagent, yellow decision.
 
