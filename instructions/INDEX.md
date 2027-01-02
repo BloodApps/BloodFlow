@@ -6,6 +6,7 @@ Load only what the current task needs: the matching instruction rows, their fiel
 
 | Name | Default | Use when | Labels |
 |---|---|---|---|
+| working-rules | on | every task and question: facts, uncertainty, sources, short answers and briefs | accuracy, sources, answers, communication |
 | project-workflow | on | any task that creates or changes something: issues, threads, subagents, completion | workflow, planning, issues, threads, subagents |
 | bloodapps | on | starting an app or repository of BloodApps, or changing its name, description, required files, CI, branch rules, labels | bloodapps, repository, guidelines |
 | new-app | on | starting a new app, or a new part of one with new screens or a new platform: plan, platforms, research, prototype, design, before anything is built | app, planning, prototype, design |

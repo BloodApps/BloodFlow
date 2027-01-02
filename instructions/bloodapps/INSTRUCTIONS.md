@@ -17,6 +17,8 @@ The rules are in [GUIDELINES.md](https://github.com/BloodApps/BloodApps.github.i
 - One sentence describes what the app does and for whom. Use the same sentence as the description on GitHub, at the top of the README and on bloodapps.org.
 - Everything in a repository is in English: files, comments, commits, issues and pull requests. Answers to me are in the language I write in.
 - Apps are written in Blood. Follow the `blood` and `blood-doc` instructions, if active.
+- Code is always documented cleanly, in the same change.
+- When you hand me an APK to test, also give me a QR code of its download link, so that I can scan it with my phone.
 - Security comes before features. Take no more rights and collect no more data than the app needs.
 - Private data never gets into a repository, an issue or a pull request. That includes private repositories, and the names of private projects in public ones.
 - CI runs on every pull request and on `main`, on each system the app supports. It calls the same check script that people run by hand.

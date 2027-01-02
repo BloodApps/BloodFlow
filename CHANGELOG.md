@@ -6,6 +6,9 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
+- The instruction `working-rules`: no guessing, say what is uncertain, check facts on the web and cite them, ask when unclear, short answers and briefs.
+- `bloodapps`: code is always documented, and a test APK comes with a QR code.
+- `project-workflow`: a permission to merge without approval can be given for a stated period.
 - The skill `blood-app` for starting a new app from BloodTemplate; `bloodapps` names the template.
 - The skills `blood-code` (traps, checks and where to look in Blood) and `blood-ui` (BloodTheme's controls, UI traps and tests).
 - The subagent `blood-animotion-expert` (Animotion) for work where the movement is the point, such as mascots, logo animations, videos and scroll-driven motion. It uses the GSAP skills on websites.
