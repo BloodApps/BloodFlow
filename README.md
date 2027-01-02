@@ -6,6 +6,8 @@ They tell the agent how to work here: plan first and write issues (a new app is 
 
 Only a short index is always loaded. The agent reads the text of an instruction when it matches the task, so the rest costs no context. Load only the fields, rules and documentation that apply; read a section only when it is needed.
 
+The whole run is drawn in [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
 ## Start
 
 Cursor and other agents that already read `AGENTS.md` follow BloodFlow from there; they do not need a separate install.
