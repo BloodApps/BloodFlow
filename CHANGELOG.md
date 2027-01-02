@@ -6,7 +6,7 @@ All notable changes to BloodFlow are listed here. The format follows [Keep a Cha
 
 ### Added
 
-- A diagram of how a task runs, in `docs/WORKFLOW.md`.
+- Diagrams of how a request runs, in `instructions/project-workflow/workflow.md`, as the template of a run; a coordinator hands planning to a worker.
 - The instruction `working-rules`: no guessing, say what is uncertain, check facts on the web and cite them, ask when unclear, short answers and briefs.
 - `bloodapps`: code is always documented, and a test APK comes with a QR code.
 - `project-workflow`: a permission to merge without approval can be given for a stated period.
