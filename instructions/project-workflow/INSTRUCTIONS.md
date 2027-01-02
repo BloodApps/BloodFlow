@@ -13,8 +13,11 @@ Applies to every task that creates or changes something. Answer pure questions d
 
 Load only the parts of these instructions that the current task needs. Do not load every section, field list or extra file at once. Read a section when that step applies.
 
+The diagrams in [workflow.md](workflow.md) are the template of a run. Read them when you are unsure what comes next; where this text differs, this text wins.
+
 ## 0. Determine your role
 
+- With a coordinator that only takes requests and talks to me, it hands planning to a worker, and that worker is the planning thread.
 - If you are already the planning thread in this chat (you created or extended tasks for my request), you stay it: on my go, continue at section 2, even if the go names single tasks. For a new request, continue at section 1. A work thread stays a work thread, even if it creates follow-up issues.
 - Else, if my message names an issue or a task from the list (e.g. "#12"): you are a **work thread**, continue at section 3. That message is the go for this issue.
 - Otherwise you are the **planning thread**, continue at section 1. You are the task creator: you create tasks and implement nothing yourself.
